@@ -36,7 +36,8 @@ function button(className,label,onClick) {
 }
 function link(label, fragment, className) {
   const anchor = node('a', className, label);
-  anchor.href = '#' + fragment;
+  anchor.href = '/';
+  anchor.hash = fragment;
   return anchor;
 }
 function dateLabel(iso,options) {
