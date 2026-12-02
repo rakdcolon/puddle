@@ -34,7 +34,11 @@ function icon(name) {
 function button(className,label,onClick) {
   const el=node('button',className,label);el.type='button';el.addEventListener('click',onClick);return el;
 }
-function link(label,hash,cls) {const el=node('a',cls,label);el.href=hash;return el;}
+function link(label, fragment, className) {
+  const anchor = node('a', className, label);
+  anchor.href = '#' + fragment;
+  return anchor;
+}
 function dateLabel(iso,options) {
   return new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',...options});
 }
@@ -96,7 +100,7 @@ function workspace(p) {
   select('board');return frame;
 }
 function card(p) {
-  const a=link('','#puzzle/'+p.date,'archive-card');
+  const a=link('','puzzle/'+p.date,'archive-card');
   const date=node('time','card-date',dateLabel(p.date,{month:'short',day:'numeric'}));
   date.dateTime=p.date;
   const title=node('h3','card-title',p.title);
@@ -108,7 +112,7 @@ function card(p) {
 }
 function archivePreview(date) {
   const section=node('section','archive-preview'),bar=node('div','section-heading');
-  const h=node('h2','','From the archive');bar.append(h,link('View archive','#archive','archive-link'));
+  const h=node('h2','','From the archive');bar.append(h,link('View archive','archive','archive-link'));
   const list=node('div','card-grid');
   for(const p of calendar.editions.filter(item=>item.date!==date&&item.date<date).slice(0,3))list.append(card(p));
   section.append(bar,list);return list.childElementCount?section:null;
@@ -145,7 +149,7 @@ function renderPuzzle(p,isDaily) {
   }
   section.append(layout);
   const preview=archivePreview(p.date);if(preview)section.append(preview);
-  if(!isDaily&&!preview)section.append(link('Browse the archive','#archive','archive-link back-archive'));
+  if(!isDaily&&!preview)section.append(link('Browse the archive','archive','archive-link back-archive'));
   main.replaceChildren(section);document.title=p.title+' · Puddle';
 }
 function renderArchive() {
@@ -197,7 +201,7 @@ async function route() {
     else{
       const date=type==='puzzle'?hash.slice(7):calendar.editions[0]?.date;
       if(!calendar.editions.some(p=>p.date===date)){
-        main.replaceChildren(node('h1','puzzle-title','Edition unavailable'),node('p','','This puzzle hasn’t been published here.'),link('Open the archive','#archive','archive-link'));
+        main.replaceChildren(node('h1','puzzle-title','Edition unavailable'),node('p','','This puzzle hasn’t been published here.'),link('Open the archive','archive','archive-link'));
       }else{
         if(!cache.has(date))cache.set(date,await request('/api/editions/'+date));
         if(run!==generation)return;renderPuzzle(cache.get(date),type==='daily');
