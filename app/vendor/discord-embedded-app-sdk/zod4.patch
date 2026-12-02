@@ -1,0 +1,281 @@
+diff --git a/package-lock.json b/package-lock.json
+index 0ff46ea..215870d 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@discord/embedded-app-sdk",
+-  "version": "2.5.0",
++  "version": "2.5.0-puddle.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@discord/embedded-app-sdk",
+-      "version": "2.5.0",
++      "version": "2.5.0-puddle.1",
+       "license": "MIT",
+       "dependencies": {
+         "@types/lodash.transform": "^4.6.6",
+@@ -16,7 +16,8 @@
+         "eventemitter3": "^5.0.0",
+         "lodash.transform": "^4.6.0",
+         "uuid": "^11.0.0",
+-        "zod": "^3.9.8"
++        "zod": "4.6.7",
++        "tslib": "2.7.0"
+       },
+       "devDependencies": {
+         "@babel/eslint-parser": "^7.15.7",
+@@ -49,7 +50,6 @@
+         "rollup": "^4.14.1",
+         "ts-jest": "^29.1.2",
+         "ts-node": "^10.9.2",
+-        "tslib": "^2.6.2",
+         "typescript": "~5.9.0",
+         "zx": "^8.0.0"
+       }
+@@ -10501,8 +10501,7 @@
+     "node_modules/tslib": {
+       "version": "2.7.0",
+       "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz",
+-      "integrity": "sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA==",
+-      "dev": true
++      "integrity": "sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA=="
+     },
+     "node_modules/type-check": {
+       "version": "0.4.0",
+@@ -11038,9 +11037,10 @@
+       }
+     },
+     "node_modules/zod": {
+-      "version": "3.23.8",
+-      "resolved": "https://registry.npmjs.org/zod/-/zod-3.23.8.tgz",
+-      "integrity": "sha512-XBx9AXhXktjUqnepgTiE5flcKIYWi/rme0Eaj+5Y0lftuGBq+jyRu/md4WnuxqgP1ubdpNCsYEYPxrzVHD8d6g==",
++      "version": "4.6.7",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
++      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
++      "license": "MIT",
+       "funding": {
+         "url": "https://github.com/sponsors/colinhacks"
+       }
+diff --git a/package.json b/package.json
+index 347a7c4..0947d89 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@discord/embedded-app-sdk",
+-  "version": "2.5.0",
++  "version": "2.5.0-puddle.1",
+   "description": "@discord/embedded-app-sdk enables you to build rich, multiplayer experiences inside Discord.",
+   "author": "Discord",
+   "license": "MIT",
+@@ -48,7 +48,8 @@
+     "eventemitter3": "^5.0.0",
+     "lodash.transform": "^4.6.0",
+     "uuid": "^11.0.0",
+-    "zod": "^3.9.8"
++    "zod": "4.6.7",
++    "tslib": "2.7.0"
+   },
+   "devDependencies": {
+     "@babel/eslint-parser": "^7.15.7",
+@@ -81,7 +82,6 @@
+     "rollup": "^4.14.1",
+     "ts-jest": "^29.1.2",
+     "ts-node": "^10.9.2",
+-    "tslib": "^2.6.2",
+     "typescript": "~5.9.0",
+     "zx": "^8.0.0"
+   }
+diff --git a/rollup.config.mjs b/rollup.config.mjs
+index 808710c..347d79d 100644
+--- a/rollup.config.mjs
++++ b/rollup.config.mjs
+@@ -2,9 +2,12 @@ import typescript from '@rollup/plugin-typescript';
+ import {nodeResolve} from '@rollup/plugin-node-resolve';
+ import commonjs from '@rollup/plugin-commonjs';
+ import json from '@rollup/plugin-json';
+-import {join} from 'path';
++import {join, sep} from 'path';
++import {readFileSync} from 'fs';
+ 
+-const srcDir = join(__dirname, 'src');
++const external = Object.keys(JSON.parse(readFileSync('package.json', 'utf8')).dependencies);
++
++const srcDir = join(__dirname, 'src').split(sep).join('/');
+ const outDir = 'output';
+ 
+ /**
+@@ -14,7 +17,7 @@ const outDir = 'output';
+  */
+ function buildConfig(format) {
+   return {
+-    //external: ['zod', 'lodash.transform', 'events', 'uuid'],
++    external,
+     input: 'src/index.ts',
+     output: {
+       dir: outDir,
+@@ -26,13 +29,14 @@ function buildConfig(format) {
+         const ext = format == 'cjs' ? 'cjs' : 'mjs';
+         // Flatten src dir so output is `output/index.js`
+         // instead of `ouput/src/index.js`.
+-        if (chunk.facadeModuleId.startsWith(srcDir)) {
++        const id = chunk.facadeModuleId.split(sep).join('/');
++        if (id.startsWith(srcDir)) {
+           const name = chunk.name.replace(/^src\//, '');
+           return `${name}.${ext}`;
+         }
+         // Since node modules are bundled, renamed the output
+         // directory so it doesn't clash with node_modules semantics.
+-        if (chunk.facadeModuleId.includes('node_modules/')) {
++        if (id.includes('node_modules/')) {
+           const name = chunk.name
+             .replaceAll('node_modules/', 'lib/')
+             // Also remove the .npm prefix if present
+diff --git a/src/schema/common.ts b/src/schema/common.ts
+index b238e56..f82b9fa 100644
+--- a/src/schema/common.ts
++++ b/src/schema/common.ts
+@@ -61,7 +61,7 @@ export const ReceiveFramePayload = zod
+ // TODO afgiel -- next breaking change release
+ // remove Scopes and ScopesObject in favor of Types.OAuthScopes
+ export const ScopesObject = {
+-  ...AuthenticateResponseSchema.shape.scopes.element.overlayType._def.innerType.options[0].Values,
++  ...AuthenticateResponseSchema.shape.scopes.element.overlayType.unwrap().options[0].enum,
+   UNHANDLED: -1,
+ } as const;
+ 
+diff --git a/src/schema/events.ts b/src/schema/events.ts
+index 96261f6..294ec21 100644
+--- a/src/schema/events.ts
++++ b/src/schema/events.ts
+@@ -39,7 +39,7 @@ export const DispatchEventFrame = ReceiveFrame.extend({
+   data: zod.object({}).passthrough(),
+ });
+ 
+-export interface EventArgs<Z extends zod.AnyZodObject = zod.AnyZodObject> {
++export interface EventArgs<Z extends zod.ZodObject = zod.ZodObject> {
+   payload: Z;
+   // BAD CODE - this arg is being called at runtime, but it's only used to
+   // enforce typescript. The perf hit is low and the DX with zod is worth it
+@@ -96,7 +96,7 @@ export function parseEventPayload<K extends keyof typeof EventSchema = keyof typ
+     throw new Error(`Unrecognized event type ${data.evt}`);
+   }
+   const eventSchema = EventSchema[event as Events];
+-  return eventSchema.payload.parse(data);
++  return eventSchema.payload.parse(data) as zod.infer<(typeof EventSchema)[K]['payload']>;
+ }
+ 
+ export const EventSchema = {
+diff --git a/src/schema/index.ts b/src/schema/index.ts
+index 349cfaf..6dcf67f 100644
+--- a/src/schema/index.ts
++++ b/src/schema/index.ts
+@@ -44,7 +44,7 @@ export function parseIncomingPayload<K extends keyof typeof Events.EventSchema =
+     if (incoming.evt === Events.ERROR) {
+       return Events.ErrorEvent.parse(incoming);
+     }
+-    return Events.parseEventPayload(Events.EventFrame.parse(incoming));
++    return Events.parseEventPayload<K>(Events.EventFrame.parse(incoming));
+   } else {
+     return Responses.parseResponsePayload(Responses.ResponseFrame.passthrough().parse(incoming));
+   }
+diff --git a/src/utils/commandFactory.ts b/src/utils/commandFactory.ts
+index c99d2a1..f23afee 100644
+--- a/src/utils/commandFactory.ts
++++ b/src/utils/commandFactory.ts
+@@ -6,7 +6,7 @@ import {Command, Schemas} from '../generated/schemas';
+ export function commandFactory<Args extends any, Response extends zod.ZodTypeAny>(
+   sendCommand: TSendCommand,
+   cmd: Exclude<Commands, Commands.SUBSCRIBE | Commands.UNSUBSCRIBE>,
+-  response: zod.ZodTypeAny,
++  response: Response,
+   transferTransform: (args: Args) => Transferable[] | undefined = () => undefined,
+ ): (args: Args) => Promise<zod.infer<Response>> {
+   const payload = ReceiveFramePayload.extend({
+@@ -17,7 +17,7 @@ export function commandFactory<Args extends any, Response extends zod.ZodTypeAny
+   return async (args: Args) => {
+     const reply = await sendCommand({cmd, args, transfer: transferTransform(args)});
+     const parsed = payload.parse(reply);
+-    return parsed.data;
++    return parsed.data as zod.output<Response>;
+   };
+ }
+ 
+@@ -42,6 +42,6 @@ export function schemaCommandFactory<T extends Command, TArgs = InferArgs<T>>(
+       transfer: transferTransform(args),
+     });
+     const parsed = payload.parse(reply);
+-    return parsed.data;
++    return parsed.data as InferResponse<T>;
+   };
+ }
+diff --git a/src/utils/compatCommandFactory.ts b/src/utils/compatCommandFactory.ts
+index eb28422..8e0ece2 100644
+--- a/src/utils/compatCommandFactory.ts
++++ b/src/utils/compatCommandFactory.ts
+@@ -21,7 +21,7 @@ export default function compatCommandFactory<
+ }: {
+   sendCommand: TSendCommand;
+   cmd: Exclude<Commands, Commands.SUBSCRIBE | Commands.UNSUBSCRIBE>;
+-  response: zod.ZodTypeAny;
++  response: Response;
+   fallbackTransform: (args: Args) => FallbackArgs;
+   transferTransform?: (args: Args | FallbackArgs) => Transferable[] | undefined;
+ }): (args: Args) => Promise<zod.infer<Response>> {
+@@ -34,13 +34,13 @@ export default function compatCommandFactory<
+     try {
+       const reply = await sendCommand({cmd, args, transfer: transferTransform(args)});
+       const parsed = payload.parse(reply);
+-      return parsed.data;
++      return parsed.data as zod.output<Response>;
+     } catch (error: any) {
+       if (error.code === RPCErrorCodes.INVALID_PAYLOAD) {
+         const fallbackArgs = fallbackTransform(args);
+         const reply = await sendCommand({cmd, args: fallbackArgs, transfer: transferTransform(fallbackArgs)});
+         const parsed = payload.parse(reply);
+-        return parsed.data;
++        return parsed.data as zod.output<Response>;
+       } else {
+         throw error;
+       }
+diff --git a/src/utils/zodUtils.ts b/src/utils/zodUtils.ts
+index 4c28b30..b210e5b 100644
+--- a/src/utils/zodUtils.ts
++++ b/src/utils/zodUtils.ts
+@@ -32,26 +32,11 @@ export function zodCoerceUnhandledValue<T extends UnhandledObject>(inputObject:
+   );
+ }
+ 
+-export interface ZodEffectOverlayType<T extends ZodTypeAny> extends zod.ZodEffects<T> {
+-  overlayType: T;
+-  // Don't allow accessing the intermediate wrapper
+-  innerType(): never;
+-  _def: never;
+-}
+-
+-/**
+- * Fallback to the default zod value if parsing fails.
+- */
+-export function fallbackToDefault<T extends ZodDefault<ZodTypeAny>>(schema: T): ZodEffectOverlayType<T> {
+-  const transform = zod.custom().transform((data) => {
+-    const res = schema.safeParse(data);
+-    if (res.success) {
+-      return res.data;
+-    }
+-    return schema._def.defaultValue();
+-  }) as ZodEffectOverlayType<T>;
+-  // Must set this inner schema so inspection works correctly
+-  transform.overlayType = schema;
+-  // transform._def.schema = schema;
+-  return transform;
++/** Fallback to the default Zod value if parsing fails. */
++export function fallbackToDefault<T extends ZodDefault<ZodTypeAny>>(schema: T) {
++  const transform = zod.transform((data): zod.output<T> => {
++    const result = schema.safeParse(data);
++    return result.success ? result.data : schema.parse(undefined);
++  });
++  return Object.assign(transform, {overlayType: schema});
+ }
