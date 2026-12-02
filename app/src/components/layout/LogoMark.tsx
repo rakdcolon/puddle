@@ -1,25 +1,15 @@
 export default function LogoMark({ size = 26 }: { size?: number }) {
   return (
     <span className="flex items-center gap-[7px]" aria-label="puddle">
-      <span
+      <img
         aria-hidden="true"
-        style={{
-          width: size,
-          height: size,
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gridTemplateRows: '1fr 1fr',
-          gap: '2px',
-          borderRadius: '3px',
-          overflow: 'hidden',
-          flexShrink: 0,
-        }}
-      >
-        <i style={{ background: 'var(--color-ink)', display: 'block' }} />
-        <i style={{ background: 'var(--color-accent)', display: 'block' }} />
-        <i style={{ background: 'var(--color-accent)', display: 'block' }} />
-        <i style={{ background: 'var(--color-ink)', display: 'block' }} />
-      </span>
+        alt=""
+        src="/daily/puddle.svg"
+        width="48"
+        height="36"
+        className="puddle-mark"
+        style={{ width: size * 1.2, height: 'auto', flexShrink: 0 }}
+      />
       <span
         style={{
           fontSize: size,
