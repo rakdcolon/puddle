@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html.dark .puddle-mark {
+  filter: brightness(0) saturate(100%) invert(76%) sepia(31%) saturate(1507%) hue-rotate(204deg);
+}
+
 @theme {
   /* Colors */
   --color-bg: #f5ecdb;
