@@ -7,6 +7,11 @@ const PROTECTED_ROUTES = ['/profile', '/settings']
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
+  // The public daily edition and its assets don't need an account lookup.
+  const pathname = request.nextUrl.pathname
+  if (pathname === '/' || pathname === '/puzzle' || pathname.startsWith('/daily/') ||
+      pathname === '/api/editions' || pathname.startsWith('/api/editions/')) return supabaseResponse
+
   // Skip if Supabase credentials are missing (e.g., build time)
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     return supabaseResponse
@@ -42,7 +47,6 @@ export async function proxy(request: NextRequest) {
   // is cryptographically verified server-side in getCurrentUser().
   const hasActivitySession = request.cookies.has('puddle.activity')
 
-  const pathname = request.nextUrl.pathname
   if (!user && !hasActivitySession && PROTECTED_ROUTES.some(r => pathname.startsWith(r))) {
     const url = request.nextUrl.clone()
     url.pathname = '/sign-in'

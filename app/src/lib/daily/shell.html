@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A new Puddle puzzle every day. Work through logic, numbers, and wordplay, or explore the puzzle archive.">
+  <title>{{title}} · Puddle</title>
+  <link rel="canonical" href="https://solvepuddle.com/">
+  <meta property="og:title" content="{{title}} · Puddle">
+  <meta property="og:description" content="{{description}}">
+  <link rel="icon" href="/daily/puddle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/daily/style.css">
+  <script type="module" src="/daily/app.js"></script>
+  <script type="application/json" id="initial-editions">{{snapshot}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#daily" aria-label="Puddle home"><img src="/daily/puddle.svg" width="44" height="36" alt=""><span>puddle</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#daily" data-nav="daily">Daily puzzle</a>
+        <a href="#archive" data-nav="archive">Archive</a>
+      </nav>
+      <button type="button" class="help-link" id="how" aria-label="How to play"><span class="help-icon" aria-hidden="true">?</span><span class="help-label">How to play</span></button>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1" aria-busy="false">
+    {{edition}}
+    <noscript><p>Turn on JavaScript to check an answer or browse the archive.</p></noscript>
+  </main>
+  <footer class="shell footer">
+    <a class="footer-brand" href="#daily">puddle</a>
+    <nav aria-label="More about Puddle"><a href="/profile">Account</a><a href="/classic">Original Puddle</a><a href="/submit">Submit a puzzle</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  </footer>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">How to play</h2><button type="button" class="icon-button close-dialog" aria-label="Close help">×</button></div>
+    <p>Read the puzzle and check your answer. You can try again as often as you like. Use the workspace to test an idea or jot down a note.</p>
+    <p>Hints appear one at a time. Solving the puzzle or revealing the answer opens the full explanation.</p>
+    <p>A new edition opens at midnight in New York. Play past editions in the archive. This browser saves your notes and progress on this device.</p>
+    <button type="button" class="primary-button close-dialog">Got it</button>
+  </dialog>
+</body>
+</html>

@@ -109,7 +109,7 @@ function DefaultState({ puzzle, stats, dateLabel, genreLabels }: {
       </p>
 
       <Link
-        href="/puzzle"
+        href="/classic/puzzle"
         className="inline-flex items-center gap-2 font-medium no-underline transition-all duration-[180ms] hover:-translate-y-px group"
         style={{
           background: 'var(--color-ink)',
