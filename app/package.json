@@ -26,12 +26,12 @@
     "db:env": "node scripts/local-env.mjs"
   },
   "dependencies": {
-    "@discord/embedded-app-sdk": "^2.5.0",
+    "@discord/embedded-app-sdk": "file:vendor/discord-embedded-app-sdk/discord-embedded-app-sdk-2.5.0-puddle.1.tgz",
     "@supabase/ssr": "0.12.0",
     "@supabase/supabase-js": "2.108.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "next": "16.3.5",
+    "next": "16.4.6",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
@@ -47,12 +47,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "6.1.1",
-    "@vitest/coverage-v8": "5.0.1",
+    "@vitest/coverage-v8": "5.0.3",
     "jsdom": "30.1.1",
     "supabase": "2.117.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "5.0.1"
+    "vitest": "5.0.3"
   },
   "overrides": {
     "postcss": "^8.5.10"

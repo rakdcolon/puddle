@@ -1,0 +1,275 @@
+[
+  {
+    "date": "2026-12-12",
+    "title": "The market stalls",
+    "genre": "Deduction",
+    "difficulty": 2,
+    "prompt": [
+      "Five stalls sit in a row. Their signs read Ink, Clay, Glass, Wood and Wool.",
+      "Wool is immediately left of Clay. Wood is somewhere to the right of Clay, but is not the last stall. Glass is exactly two places to the right of Ink.",
+      "Which stall is in the middle?"
+    ],
+    "answer": "Ink",
+    "aliases": [
+      "the ink stall",
+      "ink stall"
+    ],
+    "hints": [
+      "Place Wool and Clay together. There still has to be room on their right for Wood and at least one more stall.",
+      "Try putting Wool second. Which two places would that leave for Ink and Glass?"
+    ],
+    "solution": [
+      "Wool can only be first or second. If it were second, Clay would be third and Wood fourth. That would leave the two ends for Ink and Glass, too far apart.",
+      "So Wool and Clay are first and second. Among the last three places, only third and fifth are two apart. Ink takes third, Wood fourth and Glass fifth."
+    ],
+    "inputLabel": "Stall name",
+    "source": null
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Loose buttons",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "A haberdasher has four jars holding 221, 305, 431 and 620 buttons. She packs each jar separately into bags of the same size. Every jar leaves exactly the same number of loose buttons.",
+      "What is the largest number of buttons each full bag could hold?"
+    ],
+    "answer": "21",
+    "aliases": [
+      "21 buttons",
+      "twenty-one",
+      "twenty one"
+    ],
+    "hints": [
+      "If two jars leave the same remainder, the difference between their counts is a whole number of bags.",
+      "The successive differences are 84, 126 and 189. Look for the largest number that divides all three."
+    ],
+    "solution": [
+      "The differences 84, 126 and 189 must all be multiples of the bag size. Any common divisor of 84 and 126 divides their difference, 42. Any divisor of both 42 and 189 also divides 189 − 4 × 42 = 21.",
+      "A bag of 21 works. Each jar leaves 11 loose buttons, so 21 is the maximum."
+    ],
+    "inputLabel": "Buttons per bag",
+    "source": {
+      "label": "Adapted with new counts from H. E. Dudeney, Amusements in Mathematics (1917), problem 127, “Simple Division.” Public domain.",
+      "url": "https://www.gutenberg.org/ebooks/16713"
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "title": "The tilting pole",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "A straight pole stands upright on a hinge at the bottom of a pool. Its tip sticks out 2 feet above the water. When the pole tilts, its tip meets the surface 10 feet horizontally from where it started.",
+      "How deep is the water at the hinge?"
+    ],
+    "answer": "24",
+    "aliases": [
+      "24 ft",
+      "24 feet",
+      "twenty-four",
+      "twenty four"
+    ],
+    "hints": [
+      "The pole keeps the same length as it tilts. Draw it once upright and once tilted.",
+      "The tilted pole is the longest side of a right triangle. If the depth is d feet, the other sides are d and 10, and the pole is d + 2."
+    ],
+    "solution": [
+      "Let the depth be d feet. The Pythagorean theorem gives (d + 2)² = d² + 10². Subtract d² from both sides to get 4d + 4 = 100, so d = 24.",
+      "The pool, the sideways reach and the pole form a 24–10–26 right triangle."
+    ],
+    "inputLabel": "Depth in feet",
+    "source": {
+      "label": "Adapted from the lotus problem in Bhāskara II’s Līlāvatī (c. 1150). This version uses a hinged pole and new measurements. Original work in the public domain.",
+      "url": "https://ncertmath.amitghosh.net/8math/hegp202.pdf#page=20"
+    }
+  },
+  {
+    "date": "2026-12-15",
+    "title": "The perfect shuffle",
+    "genre": "Sequences",
+    "difficulty": 3,
+    "prompt": [
+      "Eight cards lie in a row, A through H. Split the row into a left half and a right half. Make a new row by taking the first card from the right half, then the first from the left, and so on, alternating until both halves are empty.",
+      "The first shuffle gives E A F B G C H D. Which letter comes first after 41 shuffles?"
+    ],
+    "answer": "B",
+    "aliases": [
+      "card b",
+      "the b card"
+    ],
+    "hints": [
+      "Write the first few rows and look for a familiar order.",
+      "After three shuffles the row is the original row in reverse. Follow it for another three."
+    ],
+    "solution": [
+      "The first three rows are EAFBGCHD, GECAHFDB and HGFEDCBA. The next three are DHCGBFAE, BDFHACEG and ABCDEFGH. At that point the entire deck has returned to its starting order.",
+      "Forty-one is six full cycles plus five shuffles. The fifth row begins with B."
+    ],
+    "inputLabel": "Card letter",
+    "source": null
+  },
+  {
+    "date": "2026-12-16",
+    "title": "The mirror clock",
+    "genre": "Lateral",
+    "difficulty": 3,
+    "prompt": [
+      "A four-digit clock reads HH:MM, with a leading zero. In a mirror the four digits appear in reverse order. On this display 0 and 8 reflect as themselves, 2 and 5 reflect as each other, and every other digit becomes unreadable.",
+      "Both the clock and its reflection show times between midnight and 05:59 on the same morning. The reflection is exactly three and a half hours ahead.",
+      "What time does the real clock show?"
+    ],
+    "answer": "02:20",
+    "aliases": [
+      "2:20",
+      "02:20 am",
+      "2:20 am",
+      "0220",
+      "2:20am"
+    ],
+    "hints": [
+      "Which hour pairs before 06:00 can contain only readable digits?",
+      "The possible hour numbers are 00, 02 and 05. A gap of three and a half hours forces one pair."
+    ],
+    "solution": [
+      "Only 00, 02 and 05 can serve as readable hours before six. Of those, only a real hour of 02 and a reflected hour of 05 can be three and a half hours apart.",
+      "To give a reflected hour of 05, the real minute digits must be 20. In the other direction, 02 turns into the reflected minutes 50. The two readings are 02:20 and 05:50."
+    ],
+    "inputLabel": "Time (HH:MM)",
+    "source": null
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Equal shares",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Nine identical bottles are full, nine are half full and nine are empty. Three people divide the bottles without pouring anything. Each person takes nine bottles and the same amount of liquid.",
+      "All three people take different numbers of half-full bottles. What is the greatest number of full bottles held by any one person?"
+    ],
+    "answer": "4",
+    "aliases": [
+      "four",
+      "4 bottles",
+      "four bottles"
+    ],
+    "hints": [
+      "Each person gets four and a half bottles’ worth of liquid. If someone has f full bottles and h half-full ones, what does 2f + h equal?",
+      "The three half-full counts are different odd numbers. Together they add to nine."
+    ],
+    "solution": [
+      "Each share holds 4½ bottles’ worth, so twice the full count plus the half-full count is 9. Each half-full count must be odd.",
+      "The smallest three distinct positive odd numbers already add to nine: 1, 3 and 5. Those counts force 4, 3 and 2 full bottles respectively. Adding 4, 3 and 2 empties gives each person nine bottles."
+    ],
+    "inputLabel": "Full bottles",
+    "source": {
+      "label": "A variation on problem XII in Problems to Sharpen the Young, attributed to Alcuin of York (c. 800). The bottle counts and distinct-share rule are new. Original work in the public domain.",
+      "url": "https://la.wikisource.org/wiki/Propositiones_ad_acuendos_iuuenes"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Two silhouettes",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Stacks of unit cubes stand on a 3 × 3 grid. A cell can be empty. From the front, the tallest stack in each column measures 3, 1 and 2 cubes, left to right. From the side, the tallest stack in each row measures 2, 3 and 3 cubes, front to back.",
+      "What is the fewest cubes that can produce both views?"
+    ],
+    "answer": "9",
+    "aliases": [
+      "nine",
+      "9 cubes",
+      "nine cubes"
+    ],
+    "hints": [
+      "Both rows showing height 3 need their own three-cube stack. Which column can hold either one?",
+      "Once both tall stacks are in place, check what the middle and right columns still need."
+    ],
+    "solution": [
+      "The two rows of height 3 both need a three-cube stack. Both stacks must be in the left column. The middle column still needs a cube, and the right column needs a stack of two. That makes at least nine cubes.",
+      "Nine is enough. Reading each row from left to right, use 0–0–2 in front, 3–1–0 in the middle and 3–0–0 at the back. Each view now has the required heights."
+    ],
+    "inputLabel": "Number of cubes",
+    "source": null
+  },
+  {
+    "date": "2026-12-19",
+    "title": "The shopping list",
+    "genre": "Wordplay",
+    "difficulty": 2,
+    "prompt": [
+      "A shopper writes in a substitution cipher. Each letter always becomes the same other letter, and different letters have different replacements.",
+      "Four entries are PEPPER, PEAR, LEEK and KALE, in some order. Their encrypted forms are DOOF, FTDO, SOSSON and SOTN.",
+      "A fifth entry reads STSON. What did the shopper write?"
+    ],
+    "answer": "PAPER",
+    "aliases": [
+      "paper"
+    ],
+    "hints": [
+      "Match the six-letter word first. Which three encrypted letters can you now read?",
+      "Compare SOTN against PEAR. That fills in the one remaining letter needed for STSON."
+    ],
+    "solution": [
+      "Only PEPPER has six letters, so SOSSON gives S = P, O = E and N = R when decoding. SOTN is therefore PE_R. It must be PEAR, which makes T = A.",
+      "Read STSON with those four substitutions: P, A, P, E, R."
+    ],
+    "inputLabel": "Decoded word",
+    "source": null
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Unequal arms",
+    "genre": "Numbers",
+    "difficulty": 4,
+    "prompt": [
+      "An old two-pan balance rests level when empty, but its arms have different lengths. A jar on the left balances exactly 240 grams of weights on the right. The same jar on the right balances exactly 375 grams on the left.",
+      "At balance, mass times distance from the pivot is equal on both sides. What is the true mass of the jar?"
+    ],
+    "answer": "300",
+    "aliases": [
+      "300 g",
+      "300 grams",
+      "three hundred",
+      "three hundred grams"
+    ],
+    "hints": [
+      "Write one balance equation for each weighing, using the same two arm lengths both times.",
+      "Multiply the equations together. The product of the arm lengths appears on both sides."
+    ],
+    "solution": [
+      "Let m be the jar’s mass, and L and R the arm lengths. The first weighing gives m × L = 240 × R. The second gives m × R = 375 × L.",
+      "Multiplying and cancelling L × R gives m² = 240 × 375 = 90,000. A mass must be positive, so the jar weighs 300 grams."
+    ],
+    "inputLabel": "Mass in grams",
+    "source": null
+  },
+  {
+    "date": "2026-12-21",
+    "title": "The missing mark",
+    "genre": "Deduction",
+    "difficulty": 2,
+    "prompt": [
+      "A six-inch strip has marks at 0, 1 and 6. You may add one mark at a whole-inch position. You want to measure each whole length from 1 to 6 inches by choosing two of the four marks and measuring the gap directly.",
+      "At which position should you add the mark?"
+    ],
+    "answer": "4",
+    "aliases": [
+      "4 inches",
+      "4 inch",
+      "four",
+      "four inches"
+    ],
+    "hints": [
+      "The three existing gaps are 1, 5 and 6. Your new mark has to create gaps of 2, 3 and 4.",
+      "The distances from the new mark to the two ends add to six. Which two missing lengths can they be?"
+    ],
+    "solution": [
+      "Four marks make exactly six pairs, one for each desired length. The three new gaps must therefore be 2, 3 and 4. The new mark’s distances to the two ends add to 6, so they must be 2 and 4.",
+      "That puts the mark at 2 or 4. Position 2 is only one inch from the existing mark at 1. Position 4 is three inches away and completes the set."
+    ],
+    "inputLabel": "Position in inches",
+    "source": null
+  }
+]
