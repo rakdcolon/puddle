@@ -16,6 +16,7 @@ merge. At release time it is renamed to the new version with a date. See
 ## [Unreleased]
 
 ### Added
+- January 2027 brings 31 daily puzzles, eight interactive boards and two hints per puzzle. The calendar now reports the first uncovered date, and tests check every new monthly pack before release.
 - Testing pyramid and CI quality gate covering domain logic, components, API/database integration, and desktop/mobile browser flows.
 - Separate dev, QA and production configuration with database identity checks and read-only readiness/smoke checks.
 - Operator-only publisher that validates reviewed drafts and opens a draft PR containing only a new puzzle and provenance; no automatic merge or production writes.

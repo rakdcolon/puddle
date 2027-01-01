@@ -12,6 +12,33 @@ author, license and changes; visible attribution belongs in the published soluti
 Do not claim to have inspected an image that the source adapter cannot read.
 Hints should progressively reveal the method without stating the final answer.
 
+## Monthly packs for the daily page
+
+The home page and its archive read `app/src/lib/daily/catalog.ts`. The Classic
+publisher, database sync and its agent files are separate. For the daily page,
+prepare the entire month privately. Git history is public even before a date
+unlocks. Get editorial approval before pushing a pack.
+
+1. Add one `YYYY-MM.json` file to `app/src/lib/daily/content/` in date order.
+   Use unique titles, original wording, an explicit answer format, accepted
+   variants, two progressive hints and a worked solution. Use `source: null`
+   for original puzzles. Check for similar mechanics in the recent archive.
+2. Solve each puzzle independently of its proposed answer. Enumerate feasible
+   choices for constrained puzzles. Prove that a claimed optimum can be attained
+   and cannot be beaten. For word puzzles, check for other valid readings.
+3. Import the file into the catalog and include it in `editions`. For optional
+   boards, keep only public setup data in `board.items`. Add interaction tests
+   for new boards. Check the clue, hints, answer and reveal on small and large
+   screens, including a fresh page load on either side of midnight in New York.
+4. From `app/`, run `npm run typecheck`, `npm run test:coverage`,
+   `npm run test:agent` and `npm run build`. The integration tests check full
+   consecutive months beginning January 2027 and compare the files to the
+   served catalog. Release through the normal reviewed PR and CI process.
+5. Read `/api/editions` on production after deployment. Confirm the first
+   entry is today and `firstMissingDate` is after the last approved date.
+   This field identifies the first gap starting today, even if later dates
+   are covered. A passing build alone cannot confirm live coverage.
+
 ## Calendar editions
 
 Use the publication date in America/New_York. `vol` is the year's last two digits;
