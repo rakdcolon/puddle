@@ -1,0 +1,261 @@
+[
+  {
+    "date": "2026-11-22",
+    "title": "The switchboard",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "Six bulbs sit in two rows. A, B and C are above D, E and F. They all start dark. Pressing a bulb toggles it and every bulb directly beside, above or below it.",
+      "You press two different bulbs once each. How many pairs leave all six lit? Count each pair only once, in either order."
+    ],
+    "answer": "2",
+    "aliases": [
+      "two",
+      "2 pairs",
+      "two pairs"
+    ],
+    "hints": [
+      "If two presses both affect the same bulb, it ends up dark again.",
+      "Each corner press affects three bulbs. Which other press takes care of the three it misses?"
+    ],
+    "solution": [
+      "The two presses must cover all six bulbs with no overlap. A corner covers three bulbs and either middle bulb covers four, so both presses must be at corners.",
+      "A lights A, B and D. F lights the complementary set C, E and F. The other diagonal works too: C covers B, C and F, while D covers A, D and E. Corners in the same row or column overlap. That leaves two pairs."
+    ],
+    "inputLabel": "Number of pairs",
+    "source": null
+  },
+  {
+    "date": "2026-11-23",
+    "title": "Tide to moon",
+    "genre": "Wordplay",
+    "difficulty": 3,
+    "prompt": [
+      "Change TIDE into MOON, one letter at a time. Each step must keep the letters in their positions and use a word from this list.",
+      "GOLD, GOOD, MOLD, MOOD, MOON, RIDE, RILE, TIDE, TILE, TILL, TOLD, TOLL.",
+      "What is the fewest letter changes you need?"
+    ],
+    "answer": "7",
+    "aliases": [
+      "seven",
+      "7 changes",
+      "seven changes"
+    ],
+    "hints": [
+      "Try working inward from both ends. What is the only listed word one change away from MOON?",
+      "From TIDE the useful first step is TILE. From MOOD, changing its third letter takes you to MOLD."
+    ],
+    "solution": [
+      "A shortest chain is TIDE → TILE → TILL → TOLL → TOLD → MOLD → MOOD → MOON. Eight words make seven changes.",
+      "To check the minimum, list words reached for the first time at each step. The layers are (RIDE, TILE), (RILE, TILL), TOLL, TOLD, (GOLD, MOLD), (GOOD, MOOD), then MOON. The word bank and endpoints are new for Puddle, using the rules of Lewis Carroll’s Doublets (1879)."
+    ],
+    "inputLabel": "Number of changes",
+    "source": {
+      "label": "Lewis Carroll, Doublets (1879)",
+      "url": "https://schnark.github.io/lewis-carroll/html/texts/doublets-a-word-puzzle.html"
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "title": "One short",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A printer has a stack of cards. Packing them in sixes leaves five loose. Packing them in eights leaves seven loose. Packing them in fives leaves none.",
+      "What is the smallest possible number of cards?"
+    ],
+    "answer": "95",
+    "aliases": [
+      "ninety-five",
+      "ninety five",
+      "95 cards"
+    ],
+    "hints": [
+      "Imagine adding one extra card to the stack.",
+      "The new total must be divisible by both 6 and 8. Test multiples of 24."
+    ],
+    "solution": [
+      "With an extra card, the total splits evenly into groups of six or eight, so it is a multiple of 24. Removing that card from successive multiples gives 23, 47, 71 and 95. The first of these divisible by five is 95.",
+      "Adapted with new numbers and packing rules from Henry Dudeney’s “The Fifteen Orchards,” puzzle 96 in The Canterbury Puzzles."
+    ],
+    "inputLabel": "Number of cards",
+    "source": {
+      "label": "Henry Dudeney, The Canterbury Puzzles, no. 96",
+      "url": "https://www.gutenberg.org/ebooks/27635"
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "title": "Curtain call",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "Ada, Ben, Cleo, Dex and Eve each play one solo. Ada plays immediately before Ben. Cleo plays after Ben. Exactly one solo lies between Dex and Eve, with Dex playing first of the two.",
+      "Who plays the third solo?"
+    ],
+    "answer": "Dex",
+    "aliases": [],
+    "hints": [
+      "There are three possible pairs of slots for Dex and Eve.",
+      "Cross off their two slots in each case. Is there still room for Ada followed immediately by Ben, then Cleo later?"
+    ],
+    "solution": [
+      "Dex and Eve can occupy slots 1 and 3, 2 and 4, or 3 and 5. In slots 1 and 3 they leave only 4 and 5 for the consecutive pair, so Cleo cannot follow Ben. In slots 2 and 4 they leave no consecutive slots.",
+      "That puts Dex third and Eve fifth. Ada and Ben open the show, with Cleo fourth."
+    ],
+    "inputLabel": "Performer’s name",
+    "source": null
+  },
+  {
+    "date": "2026-11-26",
+    "title": "The blue beads",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "A circular bracelet has eight beads: one gold, three blue and four white. No two blue beads touch. Two bracelets count as the same if rotating one makes their colors match. Keep the clockwise direction fixed when comparing them.",
+      "How many different bracelets can you make?"
+    ],
+    "answer": "10",
+    "aliases": [
+      "ten",
+      "10 bracelets",
+      "ten bracelets"
+    ],
+    "hints": [
+      "Put the gold bead at the top. Now read the remaining seven beads clockwise, in a line.",
+      "Set the four white beads in a row. Look at the places where you could tuck in a blue bead."
+    ],
+    "solution": [
+      "Fixing the unique gold bead removes rotation from the count. In the line of seven remaining beads, the two ends both touch gold, so blue beads at those ends would not touch one another.",
+      "The four white beads leave five gaps: three inside, one before and one after. Pick three different gaps for the blue beads. There are 5 × 4 × 3 ÷ (3 × 2 × 1) = 10 choices."
+    ],
+    "inputLabel": "Number of bracelets",
+    "source": null
+  },
+  {
+    "date": "2026-11-27",
+    "title": "The centerfold",
+    "genre": "Lateral",
+    "difficulty": 2,
+    "prompt": [
+      "A printer stacks eight sheets, folds the whole stack in half and staples the fold to make a 32-page booklet. Each side of each sheet holds two numbered pages. The cover counts as page 1.",
+      "Unfold the sheet bearing page 9 and look at the side where 9 is printed. What is the other page number on that side?"
+    ],
+    "answer": "24",
+    "aliases": [
+      "twenty-four",
+      "twenty four",
+      "page 24"
+    ],
+    "hints": [
+      "Think about the outside of the outermost sheet. Which page is printed next to page 1?",
+      "Moving from that outside pair toward the center increases the smaller page number and decreases its partner by the same amount."
+    ],
+    "solution": [
+      "The outside face of the outermost sheet pairs page 1 with page 32. Its other face pairs 2 with 31. Each successive face takes the next low number and the next high one, so each pair sums to 33.",
+      "The number beside page 9 is 33 − 9 = 24."
+    ],
+    "inputLabel": "Page number",
+    "source": null
+  },
+  {
+    "date": "2026-11-28",
+    "title": "Two keys",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A counter starts at 1. It has two keys. One adds 3 to the display and the other doubles it. You can press either key as many times as you like.",
+      "What is the fewest key presses that can bring the display to exactly 35?"
+    ],
+    "answer": "5",
+    "aliases": [
+      "five",
+      "5 presses",
+      "five presses"
+    ],
+    "hints": [
+      "Work backward from 35. Could doubling have been the last move?",
+      "To show that your route is shortest, find the largest number you could reach after four presses."
+    ],
+    "solution": [
+      "Five presses work: 1 → 4 → 8 → 16 → 32 → 35.",
+      "The largest first result is 4. From 4 upward, doubling always beats adding three. Since both keys increase their input, the largest results after two, three and four presses are 8, 16 and 32. Four presses cannot reach 35."
+    ],
+    "inputLabel": "Number of presses",
+    "source": null
+  },
+  {
+    "date": "2026-11-29",
+    "title": "Between the numbers",
+    "genre": "Sequences",
+    "difficulty": 4,
+    "prompt": [
+      "Start with two numbers, 1 and 1. In each round insert the sum of each neighboring pair between those two numbers. Use only pairs that were there at the start of the round, and keep all the old numbers.",
+      "After round one you have 1, 2, 1. What is the sum of the whole row after round six?"
+    ],
+    "answer": "730",
+    "aliases": [
+      "seven hundred thirty",
+      "seven hundred and thirty"
+    ],
+    "hints": [
+      "First work out how often an old number contributes to the newly inserted numbers.",
+      "Every interior number contributes twice. Each end contributes once, and the two ends always stay at 1."
+    ],
+    "solution": [
+      "If the old sum is S, adding every adjacent pair counts the interior terms twice and the end terms once. The new entries therefore sum to 2S − 2. Keeping the old entries gives a new total of 3S − 2.",
+      "Beginning at 2, the six round totals are 4, 10, 28, 82, 244 and 730."
+    ],
+    "inputLabel": "Row sum",
+    "source": null
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Five digit tiles",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "You have five digit tiles showing 1, 2, 3, 4 and 5. Use them all to form a three-digit number and a two-digit number. The three-digit number must be exactly five times the two-digit number.",
+      "What is the three-digit number?"
+    ],
+    "answer": "215",
+    "aliases": [
+      "two hundred fifteen",
+      "two hundred and fifteen"
+    ],
+    "hints": [
+      "Five times an integer ends in 0 or 5. Which tile do you need at the end of the larger number?",
+      "The smaller number is odd and at least 20. Try its possible values using only 1, 2, 3 and 4."
+    ],
+    "solution": [
+      "The larger number ends in 5 because there is no 0 tile. That leaves an odd two-digit multiplier of at least 20, made from two different digits in 1, 2, 3 and 4.",
+      "The candidates 21, 23, 31, 41 and 43 give products 105, 115, 155, 205 and 215. Only 43 × 5 = 215 uses all five tiles once across the two numbers. This five-tile version adapts Henry Dudeney’s “Digital Division,” puzzle 88 in Amusements in Mathematics."
+    ],
+    "inputLabel": "Three-digit number",
+    "source": {
+      "label": "Henry Dudeney, Amusements in Mathematics, no. 88",
+      "url": "https://www.gutenberg.org/ebooks/16713"
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Across the space",
+    "genre": "Wordplay",
+    "difficulty": 1,
+    "prompt": [
+      "Read these pairs of words: THE CHOICE, QUEBEC HOTEL, TECH OFFICE. The same four-letter word hides across the space in all three. Its letters stay in order, with no gaps.",
+      "What is the hidden word?"
+    ],
+    "answer": "ECHO",
+    "aliases": [],
+    "hints": [
+      "Use the last part of the first word and the first part of the second.",
+      "In THE CHOICE, try starting with just the last letter of THE."
+    ],
+    "solution": [
+      "Take E + CHO from THE CHOICE, EC + HO from QUEBEC HOTEL, and ECH + O from TECH OFFICE. In every case the join spells ECHO."
+    ],
+    "inputLabel": "Four-letter word",
+    "source": null
+  }
+]

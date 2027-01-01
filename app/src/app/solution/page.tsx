@@ -44,7 +44,7 @@ export default async function SolutionPage({ searchParams }: SolutionPageProps) 
             Solve today's puzzle first to unlock the worked solution.
           </p>
           <Link
-            href="/puzzle"
+            href="/classic/puzzle"
             className="inline-flex items-center gap-2 font-medium no-underline"
             style={{
               background: 'var(--color-ink)',

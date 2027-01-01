@@ -23,14 +23,14 @@ export function dailyPuzzleEmbed(puzzle: Puzzle) {
   // The prompt is public — it's exactly what the puzzle page shows. Quoting it
   // gives Discord readers the actual riddle as the hook to come play.
   const teaser = (puzzle.prompt ?? []).map(line => `> ${line}`).join('\n')
-  const description = [teaser, `[Play today's puzzle →](https://${SITE}/puzzle)`]
+  const description = [teaser, `[Play today's puzzle →](https://${SITE}/classic/puzzle)`]
     .filter(Boolean)
     .join('\n\n')
 
   return {
     author: { name: `${genre} · ${dots}` },
     title: puzzle.title,
-    url: `https://${SITE}/puzzle`,
+    url: `https://${SITE}/classic/puzzle`,
     description,
     color: PUDDLE_ACCENT,
     thumbnail: { url: `https://${SITE}/apple-icon.png` },

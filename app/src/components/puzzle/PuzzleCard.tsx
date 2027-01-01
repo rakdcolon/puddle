@@ -29,20 +29,11 @@ export default function PuzzleCard({ puzzle, solve, stats }: PuzzleCardProps) {
         padding: '28px 30px 32px',
       }}
     >
-      {/* Issue number watermark */}
-      <span
+      <div
         aria-hidden="true"
-        className="absolute bottom-4 right-5 font-medium italic select-none pointer-events-none"
-        style={{
-          fontSize: 'clamp(140px, 18vw, 220px)',
-          lineHeight: 1,
-          color: 'var(--color-paper-deep)',
-          zIndex: 0,
-          letterSpacing: -4,
-        }}
-      >
-        {puzzle.issue_no}
-      </span>
+        className="absolute top-0 right-0 bottom-0 w-1/2 pointer-events-none bg-accent"
+        style={{ mask: "url('/daily/mark.svg') right center / contain no-repeat", opacity: 0.06 }}
+      />
 
       <div className="relative" style={{ zIndex: 1 }}>
         {solve?.status === 'solved' ? (
@@ -109,10 +100,10 @@ function DefaultState({ puzzle, stats, dateLabel, genreLabels }: {
       </p>
 
       <Link
-        href="/puzzle"
+        href="/classic/puzzle"
         className="inline-flex items-center gap-2 font-medium no-underline transition-all duration-[180ms] hover:-translate-y-px group"
         style={{
-          background: 'var(--color-ink)',
+          background: 'var(--color-accent)',
           color: 'var(--color-paper)',
           borderRadius: 14,
           padding: '13px 22px',
@@ -169,7 +160,7 @@ function SolvedState({ puzzle, solve, dateLabel }: {
         href={`/solution?id=${puzzle.id}&from=solved`}
         className="inline-flex items-center gap-2 font-medium no-underline transition-all duration-[180ms] hover:-translate-y-px group"
         style={{
-          background: 'var(--color-ink)',
+          background: 'var(--color-accent)',
           color: 'var(--color-paper)',
           borderRadius: 14,
           padding: '13px 22px',
@@ -225,7 +216,7 @@ function RevealedState({ puzzle, dateLabel }: {
         href={`/solution?id=${puzzle.id}&from=revealed`}
         className="inline-flex items-center gap-2 font-medium no-underline transition-all duration-[180ms] hover:-translate-y-px group"
         style={{
-          background: 'var(--color-ink)',
+          background: 'var(--color-accent)',
           color: 'var(--color-paper)',
           borderRadius: 14,
           padding: '13px 22px',

@@ -1,0 +1,269 @@
+[
+  {
+    "date": "2026-12-22",
+    "title": "The ticket scanner",
+    "genre": "Deduction",
+    "difficulty": 2,
+    "prompt": [
+      "A scanner reads a seven-digit ticket number three digits at a time. It reads positions 1–3, then 2–4, then 3–5, and keeps sliding one place until it reaches the end.",
+      "Its five readings came back out of order: 647, 726, 476, 472, 764. What was the original seven-digit number?"
+    ],
+    "answer": "4764726",
+    "aliases": [],
+    "hints": [
+      "The last two digits of each reading are the first two of the next.",
+      "Which reading cannot have anything after it? Work backward from there."
+    ],
+    "solution": [
+      "Nothing begins with 26, so 726 must come last. Only 472 can go immediately before it, since it ends with 72.",
+      "Continuing backward, 647 supplies the 47 before 472, then 764 supplies the 64 before 647, and 476 supplies the 76 before 764. The overlapping readings give 4764726."
+    ],
+    "inputLabel": "Seven-digit number",
+    "source": null
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Loose type",
+    "genre": "Wordplay",
+    "difficulty": 1,
+    "prompt": [
+      "Six different letter tiles can spell the colored parts of a flower that surround its center. Rearrange all six and they spell a pale shade of color.",
+      "Rearrange them once more. What six-letter word names a metal fastener for paper?"
+    ],
+    "answer": "staple",
+    "aliases": [
+      "a staple"
+    ],
+    "hints": [
+      "The flower clue asks for a plural noun.",
+      "The color can also describe the soft chalk sticks an artist uses."
+    ],
+    "solution": [
+      "The flower has PETALS. A pale shade is a PASTEL. The same six letters make STAPLE, the fastener that holds sheets of paper together."
+    ],
+    "inputLabel": "Six-letter word",
+    "source": null
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Back issues",
+    "genre": "Sequences",
+    "difficulty": 2,
+    "prompt": [
+      "A printer numbers tickets in batches. The first batch gets one ticket, the second gets two, the third gets three, and so on. Each batch takes the next available numbers and prints them in reverse. The first four batches read 1 | 3, 2 | 6, 5, 4 | 10, 9, 8, 7.",
+      "What number is on the 100th ticket printed?"
+    ],
+    "answer": "97",
+    "aliases": [
+      "ninety-seven",
+      "ninety seven"
+    ],
+    "hints": [
+      "Find the last batch to finish before ticket 100.",
+      "The first thirteen batches print 91 tickets. What is the largest number in the next batch?"
+    ],
+    "solution": [
+      "The first thirteen batches contain 13 × 14 ÷ 2 = 91 tickets. Batch fourteen uses numbers 92 through 105 and prints 105 first.",
+      "The 100th ticket is ninth in that batch. Counting down eight places from 105 gives 97."
+    ],
+    "inputLabel": "Ticket number",
+    "source": null
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Through the shelf",
+    "genre": "Lateral",
+    "difficulty": 3,
+    "prompt": [
+      "Three English-language hardbacks stand upright, touching, with their spines facing you. From left to right they are volumes I, II and III. Each block of pages is 24 mm thick. Each front or back cover is 2 mm thick.",
+      "A bookworm travels horizontally through the shelf, from the surface of the first page of volume I to the surface of the last page of volume III. How many millimeters does it travel?"
+    ],
+    "answer": "32",
+    "aliases": [
+      "32 mm",
+      "32mm",
+      "32 millimeters",
+      "32 millimetres",
+      "thirty-two"
+    ],
+    "hints": [
+      "Picture pulling volume I straight off the shelf with its spine still facing you. Which of its covers faces volume II?",
+      "Between the two endpoint pages there is just one complete block of pages. Count the covers separately."
+    ],
+    "solution": [
+      "Viewed spine-first, an upright English-language book has its front cover on the right and its back cover on the left. The two endpoint pages therefore both face volume II.",
+      "The worm crosses volume I’s front cover, the whole of volume II, and volume III’s back cover. Four covers and one block of pages give 4 × 2 + 24 = 32 mm."
+    ],
+    "inputLabel": "Distance in millimeters",
+    "source": {
+      "label": "Adapted from Henry E. Dudeney, The Industrious Bookworm (Amusements in Mathematics, no. 420). New dimensions.",
+      "url": "https://www.gutenberg.org/ebooks/16713"
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "title": "The chainmaker",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Four separate lengths of chain each consist of three closed links. A chainmaker can open any link, thread other links onto it, and close it again. All twelve links must end up in one simple ring, each joined to exactly two neighbors.",
+      "What is the fewest different links the chainmaker must open?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "three",
+      "3 links",
+      "three links"
+    ],
+    "hints": [
+      "Could one whole length supply nothing but connectors?",
+      "For a lower bound, imagine taking every link you opened back out of the finished ring. How many pieces can remain if you remove only two links?"
+    ],
+    "solution": [
+      "Open all three links of one length. Use one to join each consecutive pair of the three intact lengths, including the last back to the first. The result is a ring.",
+      "Two openings cannot suffice. Removing two links from a ring leaves at most two connected runs. But with only two links ever opened, each of the four original lengths still has at least one unopened link. After the opened links are removed, no unopened link can connect two different original lengths, so at least four runs would remain."
+    ],
+    "inputLabel": "Number of links",
+    "source": {
+      "label": "Four-piece variation on Henry E. Dudeney, A Chain Puzzle (Amusements in Mathematics, no. 421), which credits Sam Loyd.",
+      "url": "https://www.gutenberg.org/ebooks/16713"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Take the last",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Nineteen buttons sit on a table. Two players take turns removing exactly one, three or four buttons. A player cannot take more buttons than remain. Whoever takes the last button wins.",
+      "You move first. How many buttons must you take now to guarantee a win against perfect play?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "three",
+      "3 buttons",
+      "three buttons"
+    ],
+    "hints": [
+      "With just two buttons, the player to move has to leave one. Mark two as a losing position.",
+      "A position is winning whenever at least one legal move leaves a losing position for the other player. Build a small table upward from zero."
+    ],
+    "solution": [
+      "Treat zero as a loss for the player whose turn would come next. Working upward, the losing counts through nineteen are 0, 2, 7, 9, 14 and 16. For example, from 7 every move leaves a winning count (6, 4 or 3), while from 8 you can leave 7.",
+      "From 19 your choices leave 18, 16 or 15. Only 16 loses for the next player. Take three, then keep handing your opponent a losing count."
+    ],
+    "inputLabel": "Buttons to take",
+    "source": null
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Second choice",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "Each of three spinners has three equally likely outcomes. Amber shows 2, 4, 9. Blue shows 1, 6, 8. Copper shows 3, 5, 7.",
+      "You pick a spinner. Your opponent sees your choice and picks whichever remaining spinner gives them the best chance to beat you. You each spin once, independently. The higher number wins.",
+      "If you choose as well as you can, what is your chance of winning? Give an exact fraction."
+    ],
+    "answer": "4/9",
+    "aliases": [
+      "four ninths",
+      "4 out of 9",
+      "4 in 9",
+      "4:9"
+    ],
+    "hints": [
+      "For any two spinners, list the nine equally likely pairs of results.",
+      "Count how many Blue results each Amber number beats. Then repeat for Blue against Copper and Copper against Amber."
+    ],
+    "solution": [
+      "The amber 2 beats one Blue value, the 4 beats one, and the 9 beats all three. Amber wins five of the nine pairings. Blue in turn beats Copper in five pairings (0 + 2 + 3). Copper beats Amber in five (1 + 2 + 2).",
+      "The advantages form a circle. Whichever spinner you take, your opponent can choose the one that beats it five times in nine. There are no ties, so your chance is 4/9."
+    ],
+    "inputLabel": "Exact fraction",
+    "source": null
+  },
+  {
+    "date": "2026-12-29",
+    "title": "The square inside",
+    "genre": "Numbers",
+    "difficulty": 4,
+    "prompt": [
+      "Draw a square with sides of 10 cm. Label its corners A, B, C, D in clockwise order. Connect A to the midpoint of BC with a straight segment. In the same way, connect B to the midpoint of CD, C to the midpoint of DA, and D to the midpoint of AB.",
+      "The intersections enclose a smaller square in the middle. What is its area in square centimeters?"
+    ],
+    "answer": "20",
+    "aliases": [
+      "twenty",
+      "20 square centimeters",
+      "20 square centimetres",
+      "20 cm2",
+      "20 cm²",
+      "20cm²"
+    ],
+    "hints": [
+      "Use coordinates with A at (0, 0), B at (10, 0) and C at (10, 10). Find two intersections on the segment from A.",
+      "That segment lies on y = x/2. Its neighbors lie on y = 10 − 2x and y = 20 − 2x."
+    ],
+    "solution": [
+      "Place A at (0, 0), B at (10, 0), C at (10, 10) and D at (0, 10), with y increasing down the page. The segment from A follows y = x/2. The neighboring segments cross it at (4, 2) and (8, 4), found by setting x/2 equal first to 10 - 2x and then to 20 - 2x.",
+      "The side between those points moves 4 cm horizontally and 2 cm vertically. By Pythagoras its squared length is 4² + 2² = 20. That squared side length is the area of the inner square."
+    ],
+    "inputLabel": "Area in square centimeters",
+    "source": null
+  },
+  {
+    "date": "2026-12-30",
+    "title": "The six voices",
+    "genre": "Deduction",
+    "difficulty": 4,
+    "prompt": [
+      "A choir director needs three singers for a high part and three for a low part. Four candidates sing only high, three sing only low, and two can sing either. Each selected singer sings one part.",
+      "How many different groups of six can perform the piece? Count a group just once, even if two assignments would work."
+    ],
+    "answer": "74",
+    "aliases": [
+      "seventy-four",
+      "seventy four",
+      "74 groups"
+    ],
+    "hints": [
+      "Try counting all six-person groups, then subtract the ones the director cannot use.",
+      "A group can be assigned parts whenever it has at most three high-only singers and at most three low-only singers. Which limit could a group actually exceed?"
+    ],
+    "solution": [
+      "To count the six-person groups, choose which three candidates to omit. That gives 9 × 8 × 7 ÷ 6 = 84 groups. There are only three low-only singers, so a group can never have too many of them.",
+      "A group fails precisely when it contains all four high-only candidates. There are ten such groups, one for each pair chosen from the other five. In every other group the flexible singers can fill the open parts. That leaves 84 − 10 = 74 groups."
+    ],
+    "inputLabel": "Number of groups",
+    "source": {
+      "label": "Adapted from Henry E. Dudeney, The Cook’s Puzzle (The Canterbury Puzzles, no. 15). New setting and group sizes.",
+      "url": "https://www.gutenberg.org/ebooks/27635"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "title": "One number at midnight",
+    "genre": "Numbers",
+    "difficulty": 5,
+    "prompt": [
+      "The numbers 1 through 2026 are written on separate slips. Pick any two slips, call their numbers a and b, and replace them with one slip bearing a + b + 2ab. Keep going until only one slip remains.",
+      "Whatever choices you make, what is the last digit of the final number?"
+    ],
+    "answer": "7",
+    "aliases": [
+      "seven"
+    ],
+    "hints": [
+      "The term 2ab is even. What does that tell you about the parity of the final number?",
+      "Follow the slip that starts at 2 through every replacement. If a leaves remainder 2 when divided by 5, what remainder does a + b + 2ab leave?"
+    ],
+    "solution": [
+      "Every replacement changes the total of the numbers by 2ab, an even amount. The starting total is odd because the numbers 1 through 2026 include 1013 odd numbers. The final number is therefore odd.",
+      "Now follow the slip that began as 2. If its current number a is 2 more than a multiple of 5, then a + b + 2ab = a + b(1 + 2a) has the same remainder, because 1 + 2a is divisible by 5. The final slip therefore leaves remainder 2 when divided by 5.",
+      "Its last digit must be either 2 or 7. Only 7 is odd."
+    ],
+    "inputLabel": "Last digit",
+    "source": null
+  }
+]
