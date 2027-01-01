@@ -169,9 +169,9 @@ export default function SettingsClient({ user, settings: initial }: Props) {
             style={{
               fontSize: 15, padding: '10px 18px',
               borderRadius: 12,
-              border: '1px solid var(--color-accent)',
+              border: '1px solid var(--color-danger)',
               background: 'transparent',
-              color: 'var(--color-accent)',
+              color: 'var(--color-danger)',
               fontFamily: 'inherit',
               cursor: 'pointer',
               transition: 'all 0.18s',
@@ -197,7 +197,7 @@ export default function SettingsClient({ user, settings: initial }: Props) {
           position: 'fixed', bottom: 24, left: '50%', transform: `translateX(-50%) translateY(${toast ? 0 : 12}px)`,
           opacity: toast ? 1 : 0,
           transition: 'all 0.22s var(--ease-puddle)',
-          background: toast === 'error' ? 'var(--color-accent)' : 'var(--color-ink)',
+          background: toast === 'error' ? 'var(--color-danger)' : 'var(--color-ink)',
           color: 'var(--color-paper)',
           borderRadius: 10, padding: '8px 18px',
           fontSize: 14, fontStyle: 'italic',
@@ -253,7 +253,7 @@ export default function SettingsClient({ user, settings: initial }: Props) {
                 disabled={deleting}
                 style={{
                   padding: '11px 20px', borderRadius: 12,
-                  background: 'var(--color-accent)', color: 'white',
+                  background: 'var(--color-danger)', color: 'var(--color-paper)',
                   border: 'none',
                   fontSize: 15, fontFamily: 'inherit',
                   cursor: deleting ? 'default' : 'pointer',
@@ -321,8 +321,8 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
           top: 2, left: checked ? 21 : 2,
           width: 20, height: 20,
           borderRadius: '50%',
-          background: 'white',
-          boxShadow: '0 1px 2px rgba(58,47,34,.2)',
+          background: checked ? 'var(--color-paper)' : 'var(--color-ink-muted)',
+          boxShadow: '0 1px 2px rgba(10,21,68,.2)',
           transition: 'left 0.18s var(--ease-puddle)',
         }}
       />

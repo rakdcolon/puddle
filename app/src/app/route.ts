@@ -34,11 +34,15 @@ export async function GET(request: NextRequest) {
   }
   if (edition) {
     const date = formatDate.format(new Date(edition.date + 'T12:00:00Z'))
-    const paragraphs = edition.prompt.map(line => '<p>' + escapeHtml(line) + '</p>').join('')
+    const level = ['', 'Easy', 'Gentle', 'Medium', 'Tricky', 'Hard'][edition.difficulty] ?? ''
+    const paragraphs = edition.prompt.map((line, i, lines) => {
+      const question = i > 0 && i === lines.length - 1
+      return (question ? '<p class="question-last">' : '<p>') + escapeHtml(line) + '</p>'
+    }).join('')
     values.edition = `<article class="daily"><div class="edition-layout text-edition">
-      <header class="edition-header"><div class="dateline"><time datetime="${edition.date}">${date}</time>
+      <header class="edition-header"><span class="header-art" aria-hidden="true"></span><div class="dateline"><time datetime="${edition.date}">${date}</time>
       <span class="issue-number">Vol. ${edition.date.slice(2, 4)} · No. ${calendarEdition(edition.date).issue_no}</span></div>
-      <h1 class="puzzle-title">${values.title}</h1><div class="puzzle-meta">${escapeHtml(edition.genre)}</div></header>
+      <h1 class="puzzle-title">${values.title}</h1><div class="puzzle-meta"><span>${escapeHtml(edition.genre)}</span><span>${level}</span></div></header>
       <div class="prompt">${paragraphs}</div></div></article>`
   }
   return new Response(shell.replace(/\{\{(title|description|edition|snapshot)\}\}/g, (_, key: string) => values[key]), {

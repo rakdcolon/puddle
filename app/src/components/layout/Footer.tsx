@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import LogoMark from './LogoMark'
 import { getCurrentUser } from '@/lib/auth/current-user'
 
 // Public invite to the community server, shown as the footer Discord icon.
@@ -13,11 +14,12 @@ export default async function Footer() {
   return (
     <footer className="mt-auto">
       <div className="border-t border-hair" />
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-14 py-5 flex flex-row items-center justify-between gap-3">
-        <cite className="not-italic text-[14px] italic text-ink-muted">
-          Established 2026.
-        </cite>
-        <nav className="flex flex-row items-center gap-4 sm:gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-14 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Link href="/" aria-label="Puddle home"><LogoMark size={22} /></Link>
+          <span className="text-sm text-ink-muted">Established 2026.</span>
+        </div>
+        <nav aria-label="More about Puddle" className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-6">
           <Link href="/about" className="text-[14px] text-ink hover:text-accent transition-colors duration-[180ms]">
             About
           </Link>
