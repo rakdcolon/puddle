@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/rakdcolon/puddle/security/advisories/new
+    about: Use GitHub's private reporting form for security concerns.
+  - name: Puddle Discord
+    url: https://discord.gg/nH3dKXnN4u
+    about: Discuss puzzles with other players.
+  - name: Play Puddle
+    url: https://solvepuddle.com/
+    about: Open the daily puzzle or browse the archive.

@@ -12,14 +12,14 @@ requests. Nothing is committed directly to `main`.
    git switch main && git pull
    git switch -c feat/streak-freeze
    ```
-2. **Make the change.** Run the checks locally (see below).
+2. **Make the change.** Update the changelog for user-facing changes and run
+   the [local checks](#local-checks).
 3. **Open a pull request into `main`.** CI runs every testing-pyramid layer, and Vercel
    posts a **preview deployment** — this is your QA environment for the
    change (see [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md)).
 4. **Verify on the preview URL.** Confirm the change works and nothing obvious
    broke before merging.
 5. **Squash-merge into `main`.** The merge auto-deploys to production via Vercel.
-6. **Update the changelog** as part of the PR (see below).
 
 ## Branch naming
 
@@ -48,21 +48,25 @@ clean Conventional Commit.
 
 ## Local checks
 
-Run before pushing. CI requires every testing-pyramid layer through `quality-gate`:
+Follow the [local setup](README.md#running-locally) through `npm run db:env`
+and keep the local database running. Start these checks from the repository root.
 
 ```bash
 cd app
 npm run typecheck
 npm run test:coverage
 npm run test:agent
-npm run test:live     # requires local Supabase or explicitly selected QA
+npm audit --audit-level=high
+npm run check:env
+npm run test:live
 npm run build
+npx playwright install chromium
 npm run test:e2e
 ```
 
-See [TESTING.md](docs/TESTING.md) for database setup, browser reports and release
-checks. Dev uses local Supabase; QA uses its own hosted project. Never use production
-credentials for development or write-capable tests.
+The [testing guide](docs/TESTING.md) covers database setup, browser reports
+and the required CI `quality-gate`. Dev uses local Supabase and QA uses its own
+hosted project. Never use production credentials for development or write-capable tests.
 
 ## Changelog
 
@@ -90,9 +94,16 @@ See [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md) for the per-environment detail.
 
 ## Adding puzzles
 
-Puzzles are JSON files in the repo-root `puzzles/` directory (one per issue;
-`template.json` shows the shape). They are the source of truth — the database is
-synced *from* them, never edited directly.
+### Daily puzzle and archive
+
+Follow the [monthly pack procedure](docs/EDITORIAL.md#monthly-packs-for-the-daily-page).
+Prepare the pack privately and get editorial approval before pushing a branch.
+The [catalog](app/src/lib/daily/catalog.ts) supplies both the home page and archive.
+
+### Classic
+
+Use one [JSON file](puzzles/template.json) per publication date in `puzzles/`.
+Keep corrections in the file so they survive the next database sync.
 
 To add or change a puzzle, commit the JSON on a branch and merge as usual. The
 files reach the database two ways:

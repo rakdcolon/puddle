@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a change to Puddle.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Leave out personal information.
+        [Report security concerns privately](https://github.com/rakdcolon/puddle/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What change would help?
+    validations:
+      required: true
