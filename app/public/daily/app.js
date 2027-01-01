@@ -114,13 +114,22 @@ function card(p) {
   if(status!=='unplayed')meta.append(node('span','status-label',states[status]));
   a.append(date,title,meta);return a;
 }
+function archiveEditions() {
+  // Count calendar dates from Puddle's New York day, even across DST changes.
+  const start = new Date(calendar.today+'T00:00:00Z');
+  start.setUTCDate(start.getUTCDate()-2);
+  const first = start.toISOString().slice(0,10);
+  return calendar.editions.filter(p=>p.date>=first&&p.date<=calendar.today);
+}
 function archivePreview(date) {
   const section=node('section','archive-preview'),bar=node('div','section-heading');
   const h=node('h2','','From the archive');
   const browse=link('View archive','archive','archive-link');
   browse.append(icon('arrow'));bar.append(h,browse);
   const list=node('div','card-grid');
-  for(const p of calendar.editions.filter(item=>item.date!==date&&item.date<date).slice(0,3))list.append(card(p));
+  for(const p of archiveEditions()){
+    if(p.date<date)list.append(card(p));
+  }
   section.append(bar,list);return list.childElementCount?section:null;
 }
 function headerArt(){
@@ -168,6 +177,7 @@ function renderArchive() {
   const header=node('header','archive-header');
   header.append(headerArt(),node('h1','puzzle-title','Puzzle archive'));
   section.append(header);
+  const editions=archiveEditions();
   const filters=node('div','filters');
   const searchWrap=node('label','search-field'),search=node('input');
   search.type='search';search.placeholder='Search puzzles';search.setAttribute('aria-label','Search puzzles');searchWrap.append(icon('search'),search);
@@ -176,11 +186,12 @@ function renderArchive() {
   const status=node('select','genre-filter');status.setAttribute('aria-label','Filter by progress');
   for(const [v,l] of [['','All progress'],...Object.entries(states)]){const opt=node('option','',l);opt.value=v;status.append(opt);}
   filters.append(searchWrap,select,status);
-  const count=node('p','results-count');count.setAttribute('aria-live','polite');
+  const summary=node('p','results-count','Last 3 days · ');
+  const count=node('span');count.setAttribute('aria-live','polite');summary.append(count);
   const results=node('div','archive-results');
-  section.append(filters,count,results);main.replaceChildren(section);
+  section.append(filters,summary,results);main.replaceChildren(section);
   function update(){
-    const query=search.value.trim().toLowerCase();const filtered=calendar.editions.filter(p=>
+    const query=search.value.trim().toLowerCase();const filtered=editions.filter(p=>
       (!select.value||p.genre===select.value)&&(!status.value||getProgress(p.date).status===status.value)&&
       (!query||[p.title,p.genre,p.date,dateLabel(p.date,{month:'long',day:'numeric',year:'numeric'})].join(' ').toLowerCase().includes(query)));
     count.textContent=filtered.length+' '+(filtered.length===1?'edition':'editions');
@@ -189,7 +200,8 @@ function renderArchive() {
       if(p.date.slice(0,7)!==month){month=p.date.slice(0,7);group=node('div','card-grid');results.append(node('h2','month-title',dateLabel(p.date,{month:'long',year:'numeric'})),group);}
       group.append(card(p));
     }
-    if(!filtered.length)results.append(node('p','empty','No puzzles match those filters.'),button('secondary-button','Clear filters',()=>{search.value='';select.value='';status.value='';update();}));
+    if(!editions.length)results.append(node('p','empty','No puzzles were published in the last three days.'));
+    else if(!filtered.length)results.append(node('p','empty','No puzzles match those filters.'),button('secondary-button','Clear filters',()=>{search.value='';select.value='';status.value='';update();}));
   }
   search.addEventListener('input',update);select.addEventListener('change',update);status.addEventListener('change',update);
   update();document.title='Puzzle archive · Puddle';

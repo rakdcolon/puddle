@@ -180,7 +180,7 @@ main:focus { outline: none }
 @container artwork (aspect-ratio < 2 / 1) {
   .edition-header .header-art::before {
     background-image: url("./maze-phone.svg");
-    background-size: min(110%, 88cqh) auto;
+    background-size: min(100%, 88cqh) auto;
   }
 }
 .edition-header :is(.dateline, .puzzle-meta, .solve-status) { color: inherit }
