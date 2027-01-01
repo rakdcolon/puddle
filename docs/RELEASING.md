@@ -15,7 +15,8 @@ We use [Semantic Versioning](https://semver.org): `vMAJOR.MINOR.PATCH`.
 | **MINOR** | New features, backwards compatible. The common case. |
 | **PATCH** | Bug fixes only. Hotfixes are always patches. |
 
-The current production baseline is **1.0.0**.
+Check the [latest release](https://github.com/rakdcolon/puddle/releases/latest)
+and the [unreleased changes](../CHANGELOG.md#unreleased) before choosing the next version.
 
 ## Cutting a release
 
@@ -23,7 +24,8 @@ The current production baseline is **1.0.0**.
 2. In [CHANGELOG.md](../CHANGELOG.md), rename `## [Unreleased]` to the new
    version with today's date, e.g. `## [1.1.0] - 2026-06-14`, and start a fresh
    empty `## [Unreleased]` above it. Update the compare/links at the bottom.
-3. Bump `"version"` in `app/package.json` to match.
+3. In `app/`, run `npm version <version> --no-git-tag-version` with the chosen
+   version. Check that both `package.json` and `package-lock.json` reflect it.
 4. Commit on a `chore/release-x.y.z` branch, PR, and merge.
 5. Tag the merge commit and push the tag:
    ```bash

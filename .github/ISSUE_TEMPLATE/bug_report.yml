@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with a puzzle, the site or Discord.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Omit account details, tokens and puzzle answers.
+        [Report security concerns privately](https://github.com/rakdcolon/puddle/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Daily puzzle or archive
+        - Classic
+        - Discord Activity or bot
+        - Local development
+        - Other or unsure
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Puzzle date and title, if applicable
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone reproduce the problem?
+      description: Include the device and browser if they matter.
+    validations:
+      required: true

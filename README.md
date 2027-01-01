@@ -1,12 +1,11 @@
-# puddle
+# Puddle
 
-Local puzzle curation: see [the local agent guide](docs/LOCAL_AGENT.md) for the
-restricted Pi/Ollama profile, local draft database, and review-to-publication path.
+[Play today's puzzle](https://solvepuddle.com/) or [browse the archive](https://solvepuddle.com/#archive).
+Each day brings a new problem at midnight in New York. Work through logic,
+numbers and wordplay with hints, interactive boards and worked solutions.
 
-Engineering setup: [testing pyramid](docs/TESTING.md) and
-[dev / QA / production environments](docs/ENVIRONMENTS.md).
-
-A quiet daily puzzle column. One puzzle a day across six genres — logic, deduction, quant, sequences, lateral riddles, and wordplay. Editorial aesthetic, no notification spam.
+See [Support](SUPPORT.md) for questions and bug reports or
+[Security](SECURITY.md) to report a vulnerability privately.
 
 ## Tech stack
 
@@ -18,6 +17,9 @@ A quiet daily puzzle column. One puzzle a day across six genres — logic, deduc
 
 ## Running locally
 
+Use the Node.js version pinned in [`.node-version`](.node-version) and start
+Docker Desktop with Linux containers. Run these commands from the repository root.
+
 ```bash
 cd app
 npm ci
@@ -26,30 +28,47 @@ npm run db:env
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. Start Docker Desktop with Linux containers first. `db:env` creates ignored `app/.env.local` using only the local database. See the environment guide for hosted QA setup.
+Open `http://localhost:3000`. The first `db:env` run writes local Supabase
+credentials to the ignored `app/.env.local`. It refuses to overwrite an existing
+file. Stop the dev server and run `npm run db:stop` in `app/` when finished.
+
+For a quick check without Docker, run `npm ci` and `npm test` in `app/`.
+The [testing guide](docs/TESTING.md) covers the full database and browser suites.
 
 ## Development workflow
 
-Puddle follows production-grade practices — trunk-based branches, pull requests,
-three environments, and versioned releases. **Don't commit to `main` directly.**
+Use a short-lived branch and open a pull request against `main`.
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — branch → PR → squash-merge loop, branch naming, Conventional Commits, local checks, the migration rule.
 - **[docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md)** — local development / hosted QA / production, and how Vercel + Supabase map to each.
 - **[docs/RELEASING.md](docs/RELEASING.md)** — SemVer, cutting releases, hotfixes, and writing patch notes.
-- **[CHANGELOG.md](CHANGELOG.md)** — release history; add an entry under `[Unreleased]` in your PR.
+- **[CHANGELOG.md](CHANGELOG.md)** — release history. Add user-facing changes under `[Unreleased]`.
 
-CI runs typechecking, coverage, integration tests, security audit, a full build and browser tests on every PR. Vercel previews must use the separate QA database; hosted configuration and required GitHub checks are described in the environment and testing guides.
+CI checks types, test coverage, database integration and dependency advisories.
+It also builds the app and runs desktop and mobile browser tests. Vercel previews
+must use the separate QA database.
 
-## Adding puzzles
+## Where puzzles live
 
-Puzzle JSON files live in `puzzles/`. Once you've written one, import it into Supabase:
+**Daily and archive** use [monthly packs](app/src/lib/daily/content/) registered
+in the [catalog](app/src/lib/daily/catalog.ts). Follow the
+[editorial guide](docs/EDITORIAL.md) to check dates, hints, answers and boards.
+Prepare each pack privately and get approval before pushing it. Future dates
+stay locked in the app, but a public commit exposes the files immediately.
+
+**Classic** syncs [individual JSON files](puzzles/) to Supabase. See the
+[template](puzzles/template.json) and the [local agent guide](docs/LOCAL_AGENT.md)
+for drafting and review. To import one Classic puzzle into your local database,
+run the following from the repository root.
 
 ```bash
 cd app
 npm run import-puzzle -- ../puzzles/your-puzzle.json
 ```
 
-The script uses `date_active` as the upsert key, preserving puzzle IDs when edition labels change. Volume is the publication year's last two digits; issue number is its day of year (1–365, or 366 in leap years). See `puzzles/template.json` for the schema.
+The importer updates an existing puzzle by `date_active`. Keep that date when
+correcting wording so the puzzle keeps its ID. The volume is the year's last
+two digits and the issue number is the day of the year.
 
 ## Project layout
 
@@ -59,6 +78,7 @@ app/                  Next.js application
     app/              Routes (App Router)
     components/       Shared UI components
     lib/
+      daily/          Daily catalog, content and page shell
       db/             Supabase query helpers
       supabase/       Client/server Supabase instances
       utils/          Dates, XP math
@@ -67,7 +87,7 @@ app/                  Next.js application
   supabase/
     migrations/       SQL schema and seed
 
-puzzles/              Puzzle JSON source files
+puzzles/              Classic puzzle JSON files
 ```
 
 ## Database schema
