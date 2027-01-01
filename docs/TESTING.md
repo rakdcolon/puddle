@@ -42,6 +42,9 @@ npm run db:stop
 ```
 
 `db:env` writes `.env.local` once, refuses to overwrite it, and never prints keys.
+On local Supabase, `test:live` runs the puzzle importer twice on a corrected
+fixture and verifies the puzzle ID and both guest and signed-in solves survive.
+This test skips hosted QA so it never overwrites a shared edition.
 The browser runner starts a production build on loopback port 3100; it does not
 reuse an unrelated server. Every browser test verifies `/api/health` reports the
 expected environment before writing. Tests use unique solve IDs and clean up only
