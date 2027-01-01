@@ -19,6 +19,23 @@ test('all migrations replay on an empty database and seed valid puzzles',async()
   const result=await db.query<{count:number}>('SELECT count(*)::int AS count FROM puzzles')
   expect(result.rows[0].count).toBe(3)
 })
+test('local resets keep Classic playable when UTC is a day ahead of New York', async () => {
+  const seed = readFileSync('supabase/seed.sql', 'utf8')
+  await db.exec("BEGIN; SET LOCAL TIME ZONE 'America/New_York';")
+  try {
+    // Model the UTC rollover regardless of the test runner's clock.
+    await db.exec(`
+      DELETE FROM puzzles WHERE title <> 'The Midnight Bridge';
+      UPDATE puzzles SET date_active = CURRENT_DATE + 1,
+        vol = EXTRACT(YEAR FROM CURRENT_DATE + 1)::int % 100,
+        issue_no = EXTRACT(DOY FROM CURRENT_DATE + 1)::int;`)
+    await db.exec(seed)
+    await db.exec(seed)
+    const published = await db.query('SELECT title FROM puzzles WHERE date_active = CURRENT_DATE')
+    expect(published.rows).toEqual([{title: 'The Midnight Bridge'}])
+  } finally { await db.exec('ROLLBACK') }
+})
+
 test('anonymous role sees only scheduled, non-deleted puzzles and no private tables',async()=>{
   await db.exec('BEGIN; SET LOCAL ROLE anon;')
   try {
