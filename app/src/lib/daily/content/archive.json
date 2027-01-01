@@ -1,0 +1,768 @@
+[
+  {
+    "date": "2026-05-31",
+    "title": "Screwy Pirates",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "Five pirates just looted a chest of 100 gold coins and must divide the spoils. Being a surprisingly democratic crew, they agree on this rule: the most senior pirate proposes a distribution, then all five vote. If at least 50% approve (3 or more), the split stands. If not, the proposer walks the plank — and the next most senior pirate starts over.",
+      "Every pirate is perfectly rational: survival comes first, then greed, and — all else equal — fewer rivals on the ship is better.",
+      "The most senior pirate goes first. How many coins does he keep for himself?"
+    ],
+    "answer": "98",
+    "aliases": [],
+    "hints": [
+      "Start with just 2 pirates. The senior one always has 50% of the vote — himself. What does pirate 1 get?",
+      "With 3 pirates, the senior pirate knows pirate 1 gets nothing if his plan fails. How cheaply can he buy pirate 1's vote?",
+      "Work up to 4, then 5. In each case, the senior pirate only needs to bribe the pirates who would get nothing if he died."
+    ],
+    "solution": [
+      "Game theory puzzles with recursive structure are almost always solved by starting from the simplest case and building up.",
+      "With 2 pirates, the senior pirate proposes 100/0 and wins 1-to-1 (50%). With 3, he knows pirate 1 would get nothing if the plan fails — so pirate 1 accepts any offer of 1 coin. Senior keeps 99.",
+      "With 4, the senior needs just 2 votes. He bribes pirate 2 (who gets nothing in the 3-pirate case) with 1 coin, keeps 99. With 5 pirates, the senior needs 3 votes total. He bribes pirates 1 and 3 — both get nothing under the 4-pirate arrangement — with 1 coin each. He keeps 98.",
+      "2 pirates: senior proposes 100/0. Passes with his own vote (50%). Pirate 1 gets 0.",
+      "3 pirates: senior offers pirate 1 one coin — beats the zero he'd get if the plan fails. Keeps 99. Passes 2-to-1.",
+      "4 pirates: senior offers pirate 2 one coin (pirate 2 gets 0 in the 3-pirate case). Keeps 99. Passes 2-to-2.",
+      "5 pirates: senior offers pirates 1 and 3 one coin each (both get 0 in the 4-pirate case). Keeps 98. Passes 3-to-2."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/004-screwy-pirates.json"
+    },
+    "choices": [
+      "96",
+      "97",
+      "98",
+      "99"
+    ]
+  },
+  {
+    "date": "2026-06-02",
+    "title": "Tiger and Sheep",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "One hundred tigers and one sheep are placed on a magic island with unlimited grass. Tigers can eat grass to survive, but they would much rather eat the sheep.",
+      "The rules: only one tiger can eat the sheep at a time, and any tiger that eats the sheep immediately becomes a sheep itself — vulnerable to being eaten by the others. All tigers are perfectly rational and value survival above all else.",
+      "Will the sheep be eaten?"
+    ],
+    "answer": "No — the sheep is safe",
+    "aliases": [],
+    "hints": [
+      "Start with 1 tiger. It eats the sheep immediately — no risk. Now try 2 tigers.",
+      "With 2 tigers: if tiger A eats the sheep, it becomes a sheep, and tiger B eats it. So neither tiger acts. Work through 3 and 4.",
+      "Look for a pattern in odd vs. even numbers of tigers."
+    ],
+    "solution": [
+      "Like most recursive puzzles, this one dissolves once you start small.",
+      "1 tiger: eats the sheep — no risk. 2 tigers: eating converts you to a sheep, which the remaining tiger immediately eats. Neither acts; sheep survives. 3 tigers: eating converts you to a sheep in a 2-tiger world, where the sheep is safe — so you survive. The first rational tiger eats. 4 tigers: eating converts you to a sheep in a 3-tiger world, where the sheep gets eaten — you die. Nobody acts.",
+      "The pattern is clear: odd number of tigers → sheep gets eaten; even → sheep is safe. With 100 tigers (even), no tiger will make the first move.",
+      "n=1: tiger eats the sheep freely.",
+      "n=2: eating converts you to a sheep in a 1-tiger world. You get eaten. Neither tiger acts.",
+      "n=3: eating converts you to a sheep in a 2-tiger world — where the sheep is safe. You survive. First tiger eats.",
+      "Pattern: even → sheep safe, odd → sheep eaten. n=100 is even. The sheep is never eaten."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/005-tiger-and-sheep.json"
+    },
+    "choices": [
+      "Yes — the sheep is eaten",
+      "No — the sheep is safe"
+    ]
+  },
+  {
+    "date": "2026-06-03",
+    "title": "The Birthday Deduction",
+    "genre": "Deduction",
+    "difficulty": 4,
+    "prompt": [
+      "Your boss's birthday is one of these ten dates: Mar 4, Mar 5, Mar 8, Jun 4, Jun 7, Sep 1, Sep 5, Dec 1, Dec 2, Dec 8.",
+      "He told you only the month, and told your colleague C only the day. Then you announced: \"I don't know the birthday — and neither does C.\" Hearing this, C said: \"I didn't know before, but now I do.\" You replied: \"Now I know it too.\"",
+      "What is the birthday?"
+    ],
+    "answer": "Sep 1",
+    "aliases": [],
+    "hints": [
+      "For you to be certain C doesn't know, you must rule out any month where a unique day exists. Which days appear only once across all ten dates?",
+      "Days 2 and 7 each appear exactly once (Dec 2 and Jun 7). If C had been told either of those, C would already know the birthday. So your month must exclude both — ruling out June and December.",
+      "After your statement, C knows the month is March or September. Among those dates, C can now pinpoint the birthday. Which days appear more than once in March and September?"
+    ],
+    "solution": [
+      "Days 2 and 7 each occur just once. If the month were December or June, your colleague could have been told one of those days and would have known the birthday. Your first statement therefore rules out both months.",
+      "The remaining dates are Mar 4, Mar 5, Mar 8, Sep 1 and Sep 5. Only day 5 appears twice. Once your colleague knows the month is March or September, a day of 1, 4 or 8 is enough to identify the date.",
+      "If your month were March, both Mar 4 and Mar 8 would still fit. Because you can now identify the date, your month must be September. The only remaining September date is Sep 1."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/006-birthday-deduction.json"
+    },
+    "choices": [
+      "Mar 4",
+      "Mar 8",
+      "Sep 1",
+      "Dec 1"
+    ]
+  },
+  {
+    "date": "2026-06-04",
+    "title": "The Rigged Card Game",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "A casino offers a card game using a standard 52-card deck. The dealer turns over two cards at a time. If both are black, they go to the dealer's pile. If both are red, they go to your pile. If one of each colour, both cards are discarded. This continues until the deck is exhausted.",
+      "If your pile ends up with more cards than the dealer's, you win $100. Otherwise — including ties — you win nothing.",
+      "How much should you be willing to pay to play this game?"
+    ],
+    "answer": "0",
+    "aliases": [
+      "$0"
+    ],
+    "hints": [
+      "Think carefully about the discarded pairs. What do they always contain?",
+      "Every discarded pair removes one black and one red card. What does that imply about the cards that remain after all discards?",
+      "The remaining cards get split into your pile (red-red pairs) and the dealer's pile (black-black pairs). Since the remaining deck is perfectly balanced, what can you conclude about the final pile sizes?"
+    ],
+    "solution": [
+      "This is a symmetry trap. The game looks random, but the outcome is actually fixed regardless of card order.",
+      "Every discarded pair contains exactly one black card and one red card. Discarding removes equal numbers of each colour. Whatever remains in the deck after all discards must therefore contain equal numbers of red and black cards.",
+      "Those remaining cards are split by the game's rules: red-red pairs go to your pile, black-black pairs to the dealer's. Since the remaining cards are perfectly balanced between red and black, your pile (all red) and the dealer's pile (all black) must always be the same size. You always tie. The correct price to pay is $0.",
+      "Every discarded pair: 1 red + 1 black. The red-black balance of the remaining deck is preserved.",
+      "After all discards, the remaining cards are perfectly balanced: equal numbers of red and black.",
+      "Your pile = all remaining red cards. Dealer's pile = all remaining black cards. These counts are always equal.",
+      "You never win — it's always a tie. Pay nothing."
+    ],
+    "inputLabel": "Amount in dollars",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/007-card-game.json"
+    }
+  },
+  {
+    "date": "2026-06-06",
+    "title": "The Defective Ball",
+    "genre": "Logic",
+    "difficulty": 5,
+    "prompt": [
+      "You have 12 identical-looking balls. Exactly one is defective — either slightly heavier or slightly lighter than the rest. You don't know which, and you don't know whether it's heavier or lighter.",
+      "You have a balance scale that only shows which side is heavier (or that they're equal). You cannot compare against an external standard.",
+      "What is the minimum number of weighings needed to guarantee you identify the defective ball?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "3 weighings"
+    ],
+    "hints": [
+      "Each weighing has 3 possible outcomes: left heavy, right heavy, or balanced. With n weighings you can distinguish at most 3ⁿ outcomes. How many distinct 'defective states' are there for 12 balls?",
+      "The first key: always split into three equal groups, not two. Comparing groups of 4 against each other tells you something about all three groups simultaneously.",
+      "After the first weighing balances, the defective ball is in the untouched group — but you don't know if it's heavier or lighter. After an imbalance, it's in one of the weighed groups, and the direction of tilt gives you a clue."
+    ],
+    "solution": [
+      "Each weighing on a balance scale yields exactly three outcomes: left heavy, right heavy, or balanced. With 3 weighings you can distinguish 3³ = 27 outcomes. Each of the 12 balls can be either heavier or lighter, giving 24 possible 'defective states' — comfortably within 27.",
+      "The critical technique: always divide into three groups, not two. A two-group split wastes the information contained in the third group. Split 12 balls into three groups of 4 and weigh group 1 against group 2.",
+      "If they balance, the defective ball is in group 3, and two more weighings (with known-good balls as references) resolve it. If they don't balance, the direction of the tilt tells you which balls could be heavy and which could be light, letting you design a second weighing that cuts the candidates drastically. Three weighings always suffice.",
+      "Weighing 1: 1–4 vs 5–8. If balanced, defective is in 9–12 (unknown heavy/light). If unbalanced, defective is in 1–8.",
+      "If balanced: weigh 9, 10 vs 8, 11. Ball 8 is known good — it acts as a reference. This narrows candidates to 2–3 balls.",
+      "If unbalanced (say 1–4 lighter): mix groups strategically — e.g. weigh 1, 2, 5 vs 3, 6, 9. The new balance or tilt pins down which ball and whether it's heavy or light.",
+      "Weighing 3: By now you have 2–3 suspects with known direction. One comparison resolves the last ambiguity."
+    ],
+    "inputLabel": "Number of weighings",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/008-defective-ball.json"
+    }
+  },
+  {
+    "date": "2026-06-07",
+    "title": "Trailing Zeros in 100!",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A trailing zero is a zero at the end of a number before the decimal point. For example, 7,000 has three trailing zeros.",
+      "How many trailing zeros does 100! (one hundred factorial) have?"
+    ],
+    "answer": "24",
+    "aliases": [],
+    "hints": [
+      "A trailing zero requires a factor of 10 = 2 × 5. How do the counts of factors of 2 and factors of 5 compare in 100!?",
+      "Factors of 2 vastly outnumber factors of 5 in any factorial. So the number of trailing zeros equals the total count of times 5 appears as a factor across all numbers from 1 to 100.",
+      "Count multiples of 5 up to 100 (each contributes one factor of 5), then multiples of 25 (each contributes an extra one). What do you get?"
+    ],
+    "solution": [
+      "Every trailing zero comes from a factor of 10 = 2 × 5. In 100!, factors of 2 are plentiful — every even number contributes at least one. Factors of 5 are the bottleneck: they're rarer, so the count of 5s determines the number of trailing zeros.",
+      "To count all factors of 5 in 100!, use Legendre's formula: sum ⌊100/5⌋ + ⌊100/25⌋ + ⌊100/125⌋ + …",
+      "⌊100/5⌋ = 20 (numbers divisible by 5)\n⌊100/25⌋ = 4 (numbers divisible by 25, each with an extra factor of 5: 25, 50, 75, 100)\n⌊100/125⌋ = 0",
+      "Total: 20 + 4 = 24 trailing zeros.",
+      "Each trailing zero needs one factor of 2 and one factor of 5. Factors of 2 are abundant; count factors of 5.",
+      "Multiples of 5 up to 100: 5, 10, 15, …, 100. That's ⌊100/5⌋ = 20, contributing 20 factors of 5.",
+      "Multiples of 25 up to 100: 25, 50, 75, 100. That's ⌊100/25⌋ = 4, each contributing one extra factor of 5.",
+      "Total factors of 5: 20 + 4 = 24. Therefore 100! ends in exactly 24 zeros."
+    ],
+    "inputLabel": "Number of trailing zeros",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/009-trailing-zeros.json"
+    }
+  },
+  {
+    "date": "2026-06-08",
+    "title": "The Infinite Tower",
+    "genre": "Numbers",
+    "difficulty": 4,
+    "prompt": [
+      "Consider the infinite power tower: x^(x^(x^(x^⋯))) = 2, where ^ denotes exponentiation.",
+      "What is the value of x?"
+    ],
+    "answer": "√2",
+    "aliases": [],
+    "hints": [
+      "The infinite tower has a self-similar structure. If the whole tower equals 2, what does the tower starting from the second level equal?",
+      "Since the sequence is infinite, removing one x from the top doesn't change its value. So x^(x^(x^⋯)) = x^2 = 2.",
+      "Solve x^2 = 2 for x."
+    ],
+    "solution": [
+      "Infinite recursive expressions have a useful self-similarity property: the whole equals a part of itself.",
+      "Let the infinite tower equal L. Then L = 2 by assumption. But the tower starting from the second level is identical to the original — it's also an infinite tower of x's. So we can write:",
+      "x^L = L, which means x^2 = 2.",
+      "Solving: x = √2.",
+      "You can verify: (√2)^(√2)^(√2)^⋯ converges to 2. More formally, the function f(x) = x^(x^(x^⋯)) converges for x ∈ [e^(−e), e^(1/e)] ≈ [0.066, 1.445], and √2 ≈ 1.414 lies within that range.",
+      "Let L = x^(x^(x^⋯)) = 2. The inner tower starting at the second level is also an infinite tower of x's, so it also equals L = 2.",
+      "Substitute: x^L = L becomes x^2 = 2.",
+      "Solve: x = √2 ≈ 1.414.",
+      "Verify convergence: √2 lies within [e^(−e), e^(1/e)], the interval where infinite power towers converge."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/010-infinite-sequence.json"
+    },
+    "choices": [
+      "√2",
+      "2",
+      "√3",
+      "2^(1/4)"
+    ]
+  },
+  {
+    "date": "2026-06-09",
+    "title": "Box Packing",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "You have 53 bricks, each with dimensions 1×1×4. You also have a 6×6×6 box. The total volume of the bricks (212) is less than the volume of the box (216).",
+      "The bricks must align with the unit grid of the box.",
+      "Can you pack all 53 bricks into the box?"
+    ],
+    "answer": "No",
+    "aliases": [],
+    "hints": [
+      "Volume alone doesn't determine whether a packing is possible. Think about structure, not just totals.",
+      "Imagine dividing the 6×6×6 box into 27 smaller 2×2×2 sub-cubes. Colour them like a 3D checkerboard — alternating black and white.",
+      "Any 1×1×4 brick placed in the box must pass through exactly two 2×2×2 sub-cubes — one black and one white. How many bricks can fit given 13 sub-cubes of one colour?"
+    ],
+    "solution": [
+      "Volume is a necessary condition for packing, not a sufficient one. The key is a 3D colouring argument — the same idea that proves you can't tile a mutilated chessboard.",
+      "Imagine the 6×6×6 box as 27 smaller 2×2×2 sub-cubes, coloured like a 3D checkerboard: alternating black and white. This gives either 14 black and 13 white, or 13 black and 14 white.",
+      "Now consider how a 1×1×4 brick sits in the box. Regardless of orientation, it must occupy exactly two consecutive 2×2×2 sub-cubes — one black and one white. Each 2×2×2 sub-cube can accommodate at most 4 such bricks (one per unit-wide lane through it).",
+      "The colour with only 13 sub-cubes can support at most 13 × 4 = 52 bricks. There is no room for the 53rd. Packing is impossible.",
+      "Divide the 6×6×6 box into 27 sub-cubes of size 2×2×2. Colour them like a 3D checkerboard: 14 of one colour, 13 of the other.",
+      "Every 1×1×4 brick, regardless of orientation, spans exactly two adjacent 2×2×2 sub-cubes — one of each colour.",
+      "Each 2×2×2 sub-cube can be used by at most 4 bricks (one per unit-wide channel through it).",
+      "The minority colour has 13 sub-cubes × 4 bricks = 52 bricks maximum. The 53rd brick cannot be placed."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/011-box-packing.json"
+    },
+    "choices": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "date": "2026-06-10",
+    "title": "The Frog in the Well",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A young frog has tumbled to the bottom of a dry stone well, thirty feet beneath the mire.",
+      "Each day she climbs three feet up the slick wall. Each night, as she sleeps, she slides two feet back down.",
+      "On which day does she finally reach the top and hop free?"
+    ],
+    "answer": "28",
+    "aliases": [
+      "Day 28"
+    ],
+    "hints": [
+      "Her real progress is only one foot a day once the nightly slide is counted. But the slide only matters on nights she is still trapped inside the well.",
+      "On the morning she can reach the rim, she climbs out before night falls, so that day has no slide. Work out the last height from which a three foot climb clears the top.",
+      "She needs to begin a day at twenty seven feet, since three more reaches thirty. Count how many one foot days it takes to first stand at twenty seven feet."
+    ],
+    "solution": [
+      "The trap is to say thirty days, treating every day as a tidy net gain of one foot. That quietly assumes she slides on the final night too, but the moment she clears the rim she is gone, and there is no slide.",
+      "So separate the last climb from all the others. She nets one foot per full day and night, so at the start of each new day she stands at a height equal to the number of nights already passed. To begin a day at twenty seven feet she needs twenty seven full cycles, reaching that height at the dawn of day twenty eight. That morning she climbs from twenty seven to thirty and hops free before night can pull her back.",
+      "Each full day and night nets a gain of one foot, so after n nights she begins the next day at height n feet.",
+      "She escapes on the first day she can climb three feet to the top, which means starting that day at twenty seven feet or higher.",
+      "She first stands at twenty seven feet at the dawn of day twenty eight. She climbs to thirty and is out, with no slide. The answer is day twenty eight."
+    ],
+    "inputLabel": "Day number",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/012-the-frog-in-the-well.json"
+    }
+  },
+  {
+    "date": "2026-06-11",
+    "title": "The Fireflies on the Reeds",
+    "genre": "Sequences",
+    "difficulty": 3,
+    "prompt": [
+      "A hundred reeds stand in a row along the water, numbered 1 to 100, and on each one a single firefly sleeps in the dark.",
+      "A hundred dragonflies pass in turn. The first brushes every reed. The second brushes every second reed (2, 4, 6, and so on). The third brushes every third reed, and so on, down to the hundredth dragonfly, who brushes only reed 100. A brush wakes a sleeping firefly into a glow, or settles a glowing one back to sleep.",
+      "After the last dragonfly passes, how many fireflies are left glowing?"
+    ],
+    "answer": "10",
+    "aliases": [
+      "10 fireflies"
+    ],
+    "hints": [
+      "Whether a firefly ends up glowing depends only on how many dragonflies brushed its reed. Pick reed 12 and list exactly which dragonflies brush it.",
+      "Dragonfly number k brushes reed n precisely when k divides n evenly. So a reed is brushed once for each of its divisors, and its firefly glows at the end only if that count is odd.",
+      "Divisors come in pairs, d and n divided by d, which keeps the count even for almost every reed. The only exceptions are numbers where a divisor pairs with itself."
+    ],
+    "solution": [
+      "A firefly's fate hangs on one number: how many dragonflies brushed its reed. Dragonfly k brushes reed n exactly when k is a divisor of n, so reed n is touched once for every divisor it has. Each firefly starts asleep, so it ends up glowing only when its reed has an odd number of divisors.",
+      "Here is the lovely part. Divisors usually arrive in matched pairs, d and n divided by d, which keeps the total even. The pairing breaks only when a divisor is paired with itself, meaning d times d equals n. Those are the perfect squares. Between 1 and 100 they are 1, 4, 9, 16, 25, 36, 49, 64, 81, and 100. Ten reeds, ten glows.",
+      "Dragonfly k brushes reed n exactly when k divides n, so reed n is brushed once for each divisor of n.",
+      "Each firefly starts asleep, so it glows at the end only if its reed was brushed an odd number of times, that is, only if n has an odd number of divisors.",
+      "Divisors pair as d and n divided by d, giving an even count, unless d equals n divided by d. That happens only for perfect squares, of which there are ten from 1 to 100."
+    ],
+    "inputLabel": "Number of fireflies",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/013-the-fireflies-on-the-reeds.json"
+    }
+  },
+  {
+    "date": "2026-06-12",
+    "title": "The Two Dragonflies",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "At first light two dragonflies rest together on the same lily, one swift and one slow, then lift off to circle the pond.",
+      "The swift one loops the whole pond once every minute. The slow one needs twelve minutes for a single loop. They fly the same way around, both starting from that shared lily.",
+      "Over the next twelve minutes, counting the moment they reunite on the starting lily, how many times do the two dragonflies meet?"
+    ],
+    "answer": "11",
+    "aliases": [
+      "11 times"
+    ],
+    "hints": [
+      "Ignore the pond and watch only the gap between them. The swift dragonfly pulls ahead of the slow one at a steady rate. How much of a loop does it gain each minute?",
+      "They meet every time the swift one has gained exactly one full loop on the slow one. So count loops gained, not minutes.",
+      "In twelve minutes the swift dragonfly flies twelve loops and the slow one flies a single loop, so the swift one gains eleven loops. Each gained loop is one meeting."
+    ],
+    "solution": [
+      "The tempting answer is twelve, one meeting a minute, but that is not how circling works. The dragonflies only meet when the swift one has pulled a whole loop ahead of the slow one, and gaining a full loop takes a touch longer than a minute.",
+      "Watch the gap between them. The swift dragonfly gains at a rate of one loop minus one twelfth of a loop each minute, which is eleven twelfths of a loop every minute. A meeting happens each time that gap completes a whole loop. Over twelve minutes the swift one flies twelve loops while the slow one flies one, a gain of eleven loops in all. That is eleven meetings, the last arriving just as both settle back onto the lily.",
+      "The swift dragonfly gains on the slow one at eleven twelfths of a loop per minute.",
+      "They meet once for every whole loop the swift one gains, so meetings are counted by gained loops, not by minutes.",
+      "In twelve minutes the swift flies twelve loops and the slow flies one, a gain of eleven loops, so they meet eleven times."
+    ],
+    "inputLabel": "Number of meetings",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/014-the-two-dragonflies.json"
+    }
+  },
+  {
+    "date": "2026-06-13",
+    "title": "The Mayfly Trader",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A frog at the edge of the mire trades mayflies, and she keeps one strange rule: to every customer she hands exactly half of the mayflies she is holding, and then half a mayfly more.",
+      "Yet she is famous for never once tearing a mayfly in two. Every customer leaves with a whole number, and so does she.",
+      "After exactly three customers her cupped hands are empty. How many mayflies did she begin the morning with?"
+    ],
+    "answer": "7",
+    "aliases": [
+      "7 mayflies"
+    ],
+    "hints": [
+      "Work backwards from the empty hands. After the third customer she holds none. How many must she have held just before that trade?",
+      "If she holds h mayflies and gives away half of them plus half a mayfly, she is left with (h minus 1) divided by 2. Step back one customer at a time.",
+      "Before the third customer she held 1 mayfly. Before the second she held 3. Step back once more to reach the morning's start."
+    ],
+    "solution": [
+      "The rule sounds impossible. How can you always give away half your mayflies plus half a mayfly and never split one? The secret is that her count is always odd at the moment of a trade, and half of an odd number plus a half lands exactly on a whole number.",
+      "The clean way in is to walk backwards. If she is left with L mayflies after a trade, then just before it she held a number h with (h minus 1) divided by 2 equal to L, which rearranges to h equals two L plus one, always odd. Start from empty: after the third customer she holds 0, so before that trade she held 1, before the second she held 3, and before the first she held 7. She began with seven mayflies.",
+      "Giving half of h plus half a mayfly leaves (h minus 1) divided by 2. Calling that L gives h equals two L plus one, always odd, so no mayfly is ever split.",
+      "After the third customer she holds 0, so before that trade she held two times 0 plus 1, which is 1.",
+      "Before the second trade she held two times 1 plus 1, which is 3. Before the first, two times 3 plus 1, which is 7. Forwards: 7 leaves 3, then 1, then 0."
+    ],
+    "inputLabel": "Number of mayflies",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/015-the-mayfly-trader.json"
+    }
+  },
+  {
+    "date": "2026-06-14",
+    "title": "The Sunken Pads",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "The mire holds a square raft of lily pads, eight across and eight down, sixty four in all, coloured like a checkerboard in alternating green and brown.",
+      "One stormy night the two brown pads at the far opposite corners of the raft sink, leaving sixty two pads afloat. A frog wants to lay down reed mats, each just long enough to cover two pads that share an edge.",
+      "If she covers as many pads as she possibly can, what is the smallest number of pads she must leave bare?"
+    ],
+    "answer": "2",
+    "aliases": [
+      "2 pads"
+    ],
+    "hints": [
+      "Every reed mat covers two pads that touch edge to edge. On a checkerboard, two pads that share an edge are always one green and one brown, so each mat covers exactly one of each colour.",
+      "Count the colours after the storm. The two corners that sank were the same colour. How many green pads and how many brown pads are left?",
+      "With thirty two pads of one colour and thirty of the other, every mat spends one of each, so only thirty mats can ever be laid. Count the pads those mats leave untouched."
+    ],
+    "solution": [
+      "It looks like a fiddly tiling puzzle, but it is settled entirely by colour. On a checkerboard, any two pads sharing an edge are opposite colours, so every reed mat must cover exactly one green pad and one brown pad. That single fact decides everything.",
+      "The two opposite corners of the raft are the same colour, both brown, so when they sink the count becomes thirty two green pads and thirty brown. Since each mat needs one of each, the brown pads run out first. At most thirty mats can be placed, covering thirty green and thirty brown, which leaves two green pads with no brown partner anywhere to pair with. Two pads must stay bare.",
+      "Each mat covers two edge sharing pads, which on a checkerboard are always one green and one brown.",
+      "The two sunken corners share a colour, leaving thirty two pads of one colour and thirty of the other.",
+      "Every mat spends one pad of each colour, so the thirty scarcer pads cap the mats at thirty. Sixty pads are covered, and two of the plentiful colour stay bare.",
+      "To attain that bound, tile each of the six intact rows with four horizontal mats. Each damaged edge row fits three horizontal mats and leaves one pad uncovered."
+    ],
+    "inputLabel": "Number of bare pads",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/016-the-sunken-pads.json"
+    }
+  },
+  {
+    "date": "2026-06-15",
+    "title": "The Heron's Tithe",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "Fifty frogs sit in a ring on the lily pads, numbered 1 to 50 around the circle, and a patient heron decides to take its tithe.",
+      "Beginning at frog 1, the heron spares that frog and eats the next. It spares the one after and eats the one after that, and so on, round and round, always sparing one living frog and eating the next, until a single frog remains.",
+      "If you could choose where to sit, which numbered pad would leave you the lone survivor?"
+    ],
+    "answer": "37",
+    "aliases": [
+      "Pad 37"
+    ],
+    "hints": [
+      "Try small rings first. With 2, 4, or 8 frogs the survivor is always frog 1. Powers of two behave very neatly here.",
+      "Take the largest power of two that does not exceed the number of frogs. For fifty that is thirty two. The frogs beyond that power are what matter.",
+      "Count how many frogs sit past that power of two: fifty minus thirty two is eighteen. The survivor is twice that overflow, plus one."
+    ],
+    "solution": [
+      "The eating order looks chaotic, but it hides a clean rule built on powers of two. Whenever the ring holds exactly a power of two frogs, the very first spared frog survives, because the circle keeps halving perfectly and comes back to where it began.",
+      "So split fifty into the largest power of two it contains plus the rest: fifty is thirty two plus eighteen. The heron clears those eighteen extra frogs first, and the instant the eighteenth is taken, thirty two frogs remain with the heron poised to spare the next one. From there the perfect halving takes over and that next frog wins. Counting from frog 1, the survivor sits two times eighteen plus one pads along, which is pad thirty seven.",
+      "When the ring holds a power of two, the first spared frog always survives, since the count halves cleanly each lap.",
+      "Write the count as a power of two plus an overflow: fifty equals thirty two plus eighteen.",
+      "Once the heron clears the eighteen overflow frogs, thirty two remain and the next spared frog wins. That frog is two times eighteen plus one from the start, pad thirty seven."
+    ],
+    "inputLabel": "Pad number",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/017-the-herons-tithe.json"
+    }
+  },
+  {
+    "date": "2026-06-16",
+    "title": "The Froglet Ages",
+    "genre": "Deduction",
+    "difficulty": 4,
+    "prompt": [
+      "An old toad has three grandfroglets. To a passing visitor he says, \"The product of their three ages, counted in whole years, is thirty six.\"",
+      "The visitor thinks, then shakes her head. So the toad adds, \"The sum of their ages is exactly the number of pebbles in that little pile.\" The visitor counts the pebbles, thinks hard, and still cannot say.",
+      "The toad smiles. \"My eldest grandfroglet has a single golden spot on her back.\" At once the visitor knows. How old is the eldest?"
+    ],
+    "answer": "9",
+    "aliases": [
+      "9 years"
+    ],
+    "hints": [
+      "List every trio of whole ages whose product is thirty six, and work out the sum of each trio.",
+      "The visitor was told the exact sum yet still could not decide. That is only possible if two different trios share the very same sum. Find the repeated sum.",
+      "Two trios sum to thirteen: one is six, six, and one, the other is nine, two, and two. The clue that there is a single eldest rules one of them out."
+    ],
+    "solution": [
+      "The visitor's failures are the real clues. First, knowing only that the ages multiply to thirty six leaves many possibilities, so that alone tells her nothing.",
+      "Then she learns the exact sum and still cannot decide. That is the key. If the sum pointed to a single trio she would be done, so the sum must be one that two different trios share. Listing the trios whose product is thirty six, only one sum repeats: six plus six plus one and nine plus two plus two both total thirteen. Finally, the toad mentions his eldest grandfroglet, a single oldest one. The trio six, six, one has two equally old froglets and no single eldest, so it is ruled out. The ages are nine, two, and two, and the eldest is nine.",
+      "Trios of whole ages with product thirty six and their sums include one, six, six (thirteen), two, two, nine (thirteen), two, three, six (eleven), three, three, four (ten), and so on.",
+      "Since the visitor knew the sum and still could not decide, the sum must be shared by two trios. Only thirteen is shared, by one, six, six and two, two, nine.",
+      "A single eldest exists only in two, two, nine, since one, six, six has two froglets tied for oldest. So the eldest is nine."
+    ],
+    "inputLabel": "Age in years",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/018-the-froglet-ages.json"
+    }
+  },
+  {
+    "date": "2026-06-17",
+    "title": "The Reed-Cut Pond",
+    "genre": "Sequences",
+    "difficulty": 3,
+    "prompt": [
+      "A round pond lies still in the morning light. A frog begins laying straight reeds across it, each one stretching bank to bank in a perfectly straight line.",
+      "She wants to slice the water's surface into as many separate pieces as she can, choosing where each reed falls.",
+      "With six reeds laid as cleverly as possible, into how many pieces is the pond's surface divided?"
+    ],
+    "answer": "22",
+    "aliases": [
+      "22 pieces"
+    ],
+    "hints": [
+      "Start small. No reeds leave one piece, one reed makes two, two crossing reeds make four. Now lay a third reed crossing both. The answer is not eight.",
+      "Three reeds give seven, not eight. Each new reed adds as many pieces as the number of reeds it crosses, plus one, so a new reed should cross every earlier reed.",
+      "The kth reed, crossing all k minus one before it, adds k new pieces. The running totals go 1, 2, 4, 7, 11, 16, then 22."
+    ],
+    "solution": [
+      "The instinct is to double: one reed two pieces, two reeds four, so six reeds must be sixty four. But the doubling breaks the moment a reed cannot cross enough of the others to split every region it passes through.",
+      "The honest rule is simple. When you add a new reed, it gains you one new piece for the region it starts in, plus one more each time it crosses an existing reed. So a reed crossing all of the earlier ones adds a number of pieces equal to how many reeds were already there, plus one. Starting from one piece, the additions are 1, 2, 3, 4, 5, 6, and the totals climb 1, 2, 4, 7, 11, 16, 22. Six well placed reeds cut the pond into twenty two pieces.",
+      "With no reeds there is one piece. Each new reed adds one piece, plus one more for every earlier reed it crosses.",
+      "To gain the most, each new reed should cross all the reeds already laid, so the kth reed adds k pieces.",
+      "Totals run 1, then plus 1, 2, 3, 4, 5, 6, giving 1, 2, 4, 7, 11, 16, 22. Six reeds make twenty two pieces."
+    ],
+    "inputLabel": "Number of pieces",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/019-the-reed-cut-pond.json"
+    }
+  },
+  {
+    "date": "2026-06-18",
+    "title": "The Mayfly's Errand",
+    "genre": "Lateral",
+    "difficulty": 3,
+    "prompt": [
+      "A frog and a newt sit at opposite ends of a straight channel twelve pads long, then start toward each other along it. The frog hops one pad each second, the newt two pads each second.",
+      "The instant they set off, a mayfly springs from the frog's nose and darts to the newt, then straight back to the frog, then to the newt again, on and on at four pads each second, never resting.",
+      "When the frog and newt finally meet, how far has the mayfly flown in total?"
+    ],
+    "answer": "16",
+    "aliases": [
+      "16 pads"
+    ],
+    "hints": [
+      "You could try to add up the mayfly's endless shrinking trips, but there is a far gentler road. Ask instead how long the whole chase lasts.",
+      "The frog and newt close the twelve pad gap together at one plus two, which is three pads every second. So when do they meet?",
+      "They meet after four seconds. The mayfly flew four pads each second the entire time, and distance is simply speed multiplied by time."
+    ],
+    "solution": [
+      "This puzzle dangles a trap: the mayfly's path is an endless series of shorter and shorter dashes, and summing them looks like hard work. The trick is to refuse the bait and look at time instead of distance.",
+      "The frog and newt approach each other at a combined three pads per second, so they erase the twelve pad gap in exactly four seconds. The mayfly, meanwhile, has been flying the whole of those four seconds without pause, at four pads per second. Its total distance is just four pads per second times four seconds, which is sixteen pads. The infinite zigzag never needed to be added up at all.",
+      "The frog and newt close the gap at one plus two, three pads per second.",
+      "Twelve pads divided by three pads per second means they meet after four seconds.",
+      "The mayfly flies the entire four seconds at four pads per second, covering four times four, sixteen pads."
+    ],
+    "inputLabel": "Distance in pads",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/020-the-mayflys-errand.json"
+    }
+  },
+  {
+    "date": "2026-06-19",
+    "title": "The Foul Puddle",
+    "genre": "Numbers",
+    "difficulty": 4,
+    "prompt": [
+      "A thousand puddles dot the mire, numbered 1 to 1000, and exactly one of them has turned foul overnight.",
+      "A single taste of the foul water, even one drop blended in among many, leaves a newt looking ill by dawn. There is time for only one round of tasting before the sun comes up, but a newt may sip from as many puddles as you like, mixing the droplets together.",
+      "What is the fewest newts you need so that, by morning, you can name the foul puddle for certain?"
+    ],
+    "answer": "10",
+    "aliases": [
+      "10 newts"
+    ],
+    "hints": [
+      "By dawn each newt shows you a single fact: ill or well. Think of that as one yes or no answer. How many puddles can a small group of yes or no answers tell apart?",
+      "One newt sorts two cases apart. Each extra newt doubles how many you can distinguish. Where does that doubling first reach past one thousand?",
+      "Write each puddle's number in binary using ten digits. Let newt number i drink from every puddle whose i-th binary digit is a one. The exact set of ill newts spells out the foul puddle's number."
+    ],
+    "solution": [
+      "Each newt, by dawn, carries exactly one bit of news: ill or well. So a team of newts can report only as many different outcomes as there are combinations of ill and well across them, and with ten newts that is two multiplied by itself ten times, which is one thousand and twenty four. Since that comfortably clears a thousand, ten newts can in principle pin down any single puddle.",
+      "The construction makes it real. Number the puddles in binary, each a string of ten digits. Assign newt one to the first digit, newt two to the second, and so on, and have each newt sip from precisely those puddles that carry a one in its digit. Come morning, read the ill newts as ones and the well newts as zeros, and the ten digit pattern is the number of the foul puddle. Nine newts would only separate five hundred and twelve cases, too few, so ten is the fewest.",
+      "Each newt ends the night ill or well, one bit of information, so n newts yield two to the power n possible outcomes.",
+      "Two to the power nine is five hundred and twelve, fewer than a thousand, while two to the power ten is one thousand and twenty four, enough.",
+      "Label puddles in ten digit binary and let newt i drink wherever digit i is one. The pattern of ill newts is the foul puddle's number, so ten newts suffice and nine do not."
+    ],
+    "inputLabel": "Number of newts",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/021-the-foul-puddle.json"
+    }
+  },
+  {
+    "date": "2026-06-20",
+    "title": "The Two Sentries",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "Two herons guard two reed channels out of the mire. One channel leads safely home, the other into deep and hungry water, and both herons know exactly which is which.",
+      "One heron always speaks the truth and the other always lies, but they look identical and you cannot tell which is which. You may ask a single heron one yes or no question before you choose a channel.",
+      "Which plan is certain to send you down the safe channel?"
+    ],
+    "answer": "Ask either heron whether the other heron would call the left channel safe, then take the left only if the answer is no.",
+    "aliases": [],
+    "hints": [
+      "You cannot trust either heron's plain answer, because you do not know which one lies. You want a question whose answer comes out the same whichever heron you happen to ask.",
+      "Try asking one heron what the other heron would say. A truthful heron honestly reports a lie, and a liar twists an honest answer, so either way the reply passes through exactly one lie.",
+      "Ask either heron whether the other would call the left channel safe. Because the reply is always flipped, a yes means the left is deadly and a no means the left is safe."
+    ],
+    "solution": [
+      "The danger is that a single answer from a single heron seems worthless, since you do not know whether you are hearing truth or a lie. The escape is to build a question that launders out the difference, and you do that by routing it through both herons at once.",
+      "Ask either one, \"Would the other heron call the left channel safe?\" If you happen to ask the truthful heron, it honestly reports the liar's answer, which is a lie. If you ask the liar, it dishonestly reports the truthful heron's answer, which it flips into a lie. Both paths run through exactly one falsehood, so the reply is always the reverse of the truth. A yes therefore means the left channel is deadly, and a no means it is safe. Take the left only on a no.",
+      "A direct question fails, since you cannot tell a truthful answer from a lie.",
+      "Asking one heron what the other would say always passes through exactly one lie, whichever heron you ask, so the reply is always flipped from the truth.",
+      "Ask whether the other heron would call the left safe. A no means the left is genuinely safe, so take the left on a no and the right on a yes."
+    ],
+    "inputLabel": "Choose an answer",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/022-the-two-sentries.json"
+    },
+    "choices": [
+      "Ask either heron whether the other heron would call the left channel safe, then take the left only if the answer is no.",
+      "Ask either heron whether the left channel is safe, and believe the answer.",
+      "Ask whichever heron looks more honest which channel is safe, and trust it.",
+      "Ask either heron whether it always tells the truth, then take the channel it faces."
+    ]
+  },
+  {
+    "date": "2026-06-21",
+    "title": "The Toad's Marks",
+    "genre": "Wordplay",
+    "difficulty": 3,
+    "prompt": [
+      "Each evening the old toad counts the fireflies as they wake, scratching a single mark into a flat stone for every new one, but he records only the first letter of each number's name.",
+      "Tonight the stone already reads, in order: O, T, T, F, F, S, S, E.",
+      "What letter does the toad scratch next?"
+    ],
+    "answer": "N",
+    "aliases": [],
+    "hints": [
+      "These are not random scratches. Try reading them aloud, in order, and listen for something familiar.",
+      "Remember what the toad is doing the whole time: counting upward, one firefly at a time.",
+      "O is for one, T for two, T for three, F for four, F for five, S for six, S for seven, E for eight. What letter begins the next number?"
+    ],
+    "solution": [
+      "The marks look like a code, and they are, but a gentle one. The toad is simply counting, and writing down the first letter of each number's name as he goes.",
+      "Read in order, O, T, T, F, F, S, S, E are the initials of one, two, three, four, five, six, seven, eight. The very next number is nine, so the next mark is the letter N.",
+      "Match each letter to a counting number by its name: O is one, T is two, T is three, F is four, F is five, S is six, S is seven, E is eight.",
+      "The sequence is just the counting numbers in order, recorded by their first letter.",
+      "The number after eight is nine, whose name begins with N. The toad scratches N."
+    ],
+    "inputLabel": "Next letter",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/023-the-toads-marks.json"
+    }
+  },
+  {
+    "date": "2026-06-22",
+    "title": "The Dark Burrow",
+    "genre": "Logic",
+    "difficulty": 1,
+    "prompt": [
+      "Deep in a lightless burrow a frog keeps her lily bulbs of two kinds jumbled together: some that will open white, some that will open red, and plenty of each.",
+      "She reaches in and draws bulbs out one at a time, unable to see a single colour.",
+      "How many bulbs must she draw to be certain she is holding two of the same colour?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "3 bulbs"
+    ],
+    "hints": [
+      "Imagine the unluckiest run of draws possible. What is the most she could pull out and still not hold a matching pair?",
+      "With only two colours in the burrow, the unluckiest start is one white and one red, a single bulb of each.",
+      "After two draws of different colours, the very next bulb has to match one of them. So three is enough, and two is not."
+    ],
+    "solution": [
+      "The instinct is to worry about luck, but the question asks for certainty, so picture the worst possible luck and beat it.",
+      "There are only two colours. The most unlucky thing that can happen is to draw one white and one red, two bulbs that do not match. But there is no third colour to hide behind, so the third bulb she draws must be either white or red, and either way it pairs with one she already holds. Two draws can fail, three never can, so the answer is three.",
+      "Certainty means planning for the worst draws, not the lucky ones.",
+      "With two colours, the worst case after two draws is one of each, with no pair yet.",
+      "The third bulb must repeat one of the two colours, so three bulbs guarantee a matching pair."
+    ],
+    "inputLabel": "Number of bulbs",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/024-the-dark-burrow.json"
+    }
+  },
+  {
+    "date": "2026-06-23",
+    "title": "The Line of Frogs",
+    "genre": "Deduction",
+    "difficulty": 5,
+    "prompt": [
+      "Ten frogs perch in a line along a fallen branch, all facing the same way. The heron sets a cap on each, green or brown at its whim, so that every frog can see the caps of all the frogs ahead of it, but never its own and never any behind it.",
+      "Starting from the very back, each frog in turn must croak a single word, green or brown, guessing the colour of its own cap. The heron eats any frog that guesses wrong, and every frog hears each croak as it is made.",
+      "The frogs may agree on a plan beforehand but may not signal in any other way. With the cleverest plan, how many of the ten frogs can be saved for certain?"
+    ],
+    "answer": "9",
+    "aliases": [
+      "9 frogs"
+    ],
+    "hints": [
+      "The frog at the very back can see all nine caps ahead but can learn nothing about its own. Let it spend its one croak carrying a message to everyone in front.",
+      "Agree in advance that the back frog croaks green if it counts an even number of green caps ahead, and brown if it counts an odd number. That single croak tells the whole line the parity of green among the front nine.",
+      "Each frog ahead can see the caps in front of it and has heard the croaks behind it. Comparing the announced parity with what it sees and hears lets it name its own cap exactly. Only the back frog is left to luck."
+    ],
+    "solution": [
+      "The back frog is doomed to guess blindly about its own cap, so the plan should not waste its croak on a hopeless self guess. Instead, it spends that croak as a signal for everyone else.",
+      "The frogs agree beforehand on a parity code: the back frog croaks green if the number of green caps it sees ahead is even, and brown if that number is odd. Now consider any frog further up. It can see every cap in front of it and it has heard every croak behind it, so it knows the green caps ahead of it and the green caps already called out behind it. Subtracting both from the announced parity reveals exactly whether its own cap is green or brown, and it croaks correctly. Every frog from the second to the back is saved with certainty. Only the very back frog is gambling, with an even chance, so at least nine of the ten are always safe.",
+      "The back frog cannot deduce its own cap, so it uses its croak to announce a parity: green for an even number of green caps ahead, brown for an odd number.",
+      "Each frog ahead knows the green caps it can see and the green caps already croaked behind it, both measured against the announced parity.",
+      "That comparison fixes its own cap colour with certainty, so all nine frogs ahead survive. Only the back frog is left to chance, giving nine guaranteed."
+    ],
+    "inputLabel": "Number of frogs",
+    "source": {
+      "label": "Puddle archive",
+      "url": "https://github.com/rakdcolon/puddle/blob/main/puzzles/025-the-line-of-frogs.json"
+    }
+  },
+  {
+    "date": "2026-09-28",
+    "title": "One-Way Routes",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "A 4 × 4 grid contains 16 points. You start at the top-left point and want to reach the bottom-right point.",
+      "Each move goes right along a row or down along a column. You may move any positive number of spaces, skipping points, but must land on a point in the grid. You cannot move left, up, or diagonally.",
+      "How many different routes are possible? Routes are different if their sequences of landing points differ."
+    ],
+    "answer": "106",
+    "aliases": [
+      "106 ways"
+    ],
+    "hints": [
+      "Start with a smaller question: how many routes reach each point in the top row?",
+      "Every route into a point has a final move from somewhere to its left or above it. Add the route counts at those possible starting points.",
+      "Count one route at the starting point. The top row is 1, 1, 2, 4, and the second row is 1, 2, 5, 12. Continue the same way for the last two rows."
+    ],
+    "solution": [
+      "There are 106 routes. Count the routes reaching each point, rather than listing complete routes. Every route has a unique final move, from a point to the left or above. Adapted from “Crossing Frog Lake” by JMP (https://puzzling.stackexchange.com/questions/30126), with the counting approach described by f'' (https://puzzling.stackexchange.com/a/30128). Sources and this adaptation: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). This version uses a 4 × 4 grid and new wording; its answer was calculated for that grid.",
+      "Assign 1 to the starting point. For every other point, add the counts at all points to its left in the same row and all points above it in the same column.",
+      "Working across each row gives: 1, 1, 2, 4; then 1, 2, 5, 12; then 2, 5, 14, 37; then 4, 12, 37, 106.",
+      "The final point can be reached from three points to its left and three above it: (4 + 12 + 37) + (4 + 12 + 37) = 106."
+    ],
+    "inputLabel": "Number of routes",
+    "source": {
+      "label": "Crossing Frog Lake by JMP, with the solution by f'' (CC BY-SA 3.0)",
+      "url": "https://puzzling.stackexchange.com/questions/30126/crossing-frog-lake"
+    }
+  }
+]

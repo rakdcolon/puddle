@@ -1,0 +1,25 @@
+[
+  {
+    "date": "2026-11-21",
+    "title": "Seven bridges",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Five islands are connected by seven bridges. Starting on island B, you take a walk that crosses every bridge exactly once. You can visit an island more than once.",
+      "On which island must your walk end?"
+    ],
+    "answer": "D",
+    "aliases": ["island D", "D island"],
+    "inputLabel": "Your answer",
+    "placeholder": "Enter an island letter",
+    "hints": [
+      "Count the bridges that meet each island. What happens to that count when you arrive and then leave?",
+      "At every island in the middle of your walk, arrivals pair with departures. The starting and finishing islands each have one unpaired crossing."
+    ],
+    "solution": [
+      "A has two bridges, B has three, C has four, D has three, and E has two. At an intermediate stop you use bridges in pairs, one to arrive and one to leave.",
+      "Only B and D have an odd number of bridges. Starting at B leaves D as the only possible finish. One valid walk is B–A–C–B–D–E–C–D."
+    ],
+    "source": null
+  }
+]

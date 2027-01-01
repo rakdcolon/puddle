@@ -1,0 +1,898 @@
+[
+  {
+    "date": "2027-01-01",
+    "title": "Four tiles for a new year",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "The metal digits from a 2027 sign are lying on the floor. Use all four tiles to make two two-digit numbers. Neither number may start with zero.",
+      "Subtract the smaller number from the larger. How many different results can you get by rearranging the tiles?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "three",
+      "3 results",
+      "three results"
+    ],
+    "hints": [
+      "Which digit must go in the ones place of one of the numbers?",
+      "List the possible partners for the zero, then arrange the two remaining digits."
+    ],
+    "solution": [
+      "Zero has to end a number, so that number is either 20 or 70.",
+      "With 20, the other number is 27 or 72. The differences are 7 and 52. With 70, the other number has to be 22, giving 48. That makes three different results."
+    ],
+    "inputLabel": "Number of different results",
+    "source": null,
+    "board": {
+      "kind": "digits",
+      "items": [
+        "2",
+        "0",
+        "2",
+        "7"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-02",
+    "title": "A noise in the woods",
+    "genre": "Wordplay",
+    "difficulty": 2,
+    "prompt": [
+      "A camper’s diary has a strange misprint. The same three letters, together and in the same order, have vanished from three words. Once they were at the start of a word, once in the middle and once at the end.",
+      "“I woke up LY because I HD a B outside my tent.”",
+      "The last damaged word names a four-legged animal. Which three letters went missing?"
+    ],
+    "answer": "EAR",
+    "aliases": [],
+    "hints": [
+      "The first damaged word tells you when the camper woke up.",
+      "Try putting three letters between H and D to describe how the camper detected the animal."
+    ],
+    "solution": [
+      "Waking up EARLY leaves LY when you remove EAR. Put EAR between H and D and you get HEARD.",
+      "Put the same letters after B to get BEAR. The diary reads “I woke up early because I heard a bear outside my tent.”"
+    ],
+    "inputLabel": "Three missing letters",
+    "source": null
+  },
+  {
+    "date": "2027-01-03",
+    "title": "Pass the gravy",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "Six friends sit in six evenly spaced seats around a round table. Eli sits directly opposite Nia. Kit’s two neighbors are Uma and Nia. Ben sits next to Eli.",
+      "Liv passes the gravy to the friend directly opposite her. Who gets it?"
+    ],
+    "answer": "Uma",
+    "aliases": [],
+    "hints": [
+      "Put Eli at the top of a clock face and Nia at the bottom. You can put Kit on either side of Nia.",
+      "Once Kit and Uma sit down, how many seats beside Eli are still free?"
+    ],
+    "solution": [
+      "Put Eli at the top and Nia at the bottom. Going clockwise from Nia toward Eli, let Kit take the first seat. The next one must go to Uma, Kit’s other neighbor.",
+      "Uma now occupies one seat beside Eli. Ben takes the other, leaving Liv between Ben and Nia. Liv faces Uma. Putting Kit on the other side simply reflects the whole table."
+    ],
+    "inputLabel": "Friend’s name",
+    "source": null,
+    "board": {
+      "kind": "dinner",
+      "items": [
+        "Eli",
+        "Kit",
+        "Nia",
+        "Liv",
+        "Uma",
+        "Ben"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-04",
+    "title": "Closing time",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "At a diner, six paper cups nested together stand 24 cm tall. Ten stand 36 cm tall. Each cup after the first adds the same amount of height.",
+      "The owner splits 28 of these cups into three nonempty stacks. What do the heights of the three stacks add up to, in centimeters?"
+    ],
+    "answer": "102",
+    "aliases": [
+      "102cm",
+      "102 cm",
+      "102 centimeters",
+      "102 centimetres",
+      "one hundred two",
+      "one hundred and two"
+    ],
+    "hints": [
+      "Compare the two stacks. How much height do four extra cups add?",
+      "Exactly three cups get to be the bottom cup of a stack. How tall is one cup on its own?"
+    ],
+    "solution": [
+      "The four extra cups add 12 cm, so each nested cup adds 3 cm. In the stack of six, the top five account for 15 cm. The bottom cup stands 24 − 15 = 9 cm tall.",
+      "However the owner divides the cups, three bottom cups contribute 27 cm and the other 25 contribute 75 cm. The heights add up to 102 cm."
+    ],
+    "inputLabel": "Total height in centimeters",
+    "source": null
+  },
+  {
+    "date": "2027-01-05",
+    "title": "The other platform",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "At 7:30 a.m. you leave Bay Station for Hill Station. The trip takes 28 minutes with no stops. Trains on the opposite track make the same trip in reverse in 28 minutes.",
+      "The first train leaves Hill at 7:01 a.m. Another leaves every 12 minutes. How many trains from Hill do you pass between the stations?"
+    ],
+    "answer": "4",
+    "aliases": [
+      "four",
+      "four trains",
+      "4 trains"
+    ],
+    "hints": [
+      "Count trains that left Hill before you set off as well as those that leave during your trip.",
+      "A train that reaches Bay before half past seven is already out of the running. When did the first train arrive?"
+    ],
+    "solution": [
+      "The first train leaves Hill at 7:01 and arrives at Bay at 7:29, just before you set off. You reach Hill at 7:58.",
+      "The trains leaving Hill at 7:13, 7:25, 7:37 and 7:49 each share part of your travel time. You pass all four. The next train leaves at 8:01, after you arrive."
+    ],
+    "inputLabel": "Trains passed",
+    "source": null
+  },
+  {
+    "date": "2027-01-06",
+    "title": "After the concert",
+    "genre": "Wordplay",
+    "difficulty": 1,
+    "prompt": [
+      "The eight letters of a theater sign spell CLARINET. Each letter lights up either red or blue.",
+      "Read just the red letters from left to right and you get a four-letter word for a queue. What do the blue letters spell from left to right?"
+    ],
+    "answer": "CART",
+    "aliases": [],
+    "hints": [
+      "Think of what you stand in at the box office.",
+      "The red letters begin with L and end with E. Skip them as you read the sign."
+    ],
+    "solution": [
+      "The queue is a LINE. In CLARINET, the L, I, N and E are in positions 2, 5, 6 and 7.",
+      "That leaves positions 1, 3, 4 and 8 lit up in blue. They spell CART."
+    ],
+    "inputLabel": "Four-letter word",
+    "source": null
+  },
+  {
+    "date": "2027-01-07",
+    "title": "Three boxes on the ballot",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "After a film screening, 16 viewers each checked at least one of three boxes on a ballot. Nine checked “funny,” ten checked “scary” and eleven checked “moving.”",
+      "Exactly three viewers checked all three boxes. How many checked just one?"
+    ],
+    "answer": "5",
+    "aliases": [
+      "five",
+      "5 viewers",
+      "five viewers"
+    ],
+    "hints": [
+      "Count all the check marks, then set aside the three ballots that used every box.",
+      "Of the remaining ballots, give each one its first check mark. Every leftover mark must be on a different ballot."
+    ],
+    "solution": [
+      "There are 9 + 10 + 11 = 30 marks. The three fully checked ballots account for nine of them, leaving 21 marks on 13 ballots.",
+      "Thirteen marks give each remaining ballot one check. The eight extra marks go on eight different ballots because none of these can have three checks. That leaves 13 − 8 = 5 ballots with just one."
+    ],
+    "inputLabel": "Number of viewers",
+    "source": null
+  },
+  {
+    "date": "2027-01-08",
+    "title": "The kiln shelf",
+    "genre": "Sequences",
+    "difficulty": 2,
+    "prompt": [
+      "A potter numbers her tiles from 1 upward. She stamps a fish on each tile whose number is a multiple of 4 and a wave on each multiple of 6.",
+      "Only tiles with exactly one stamp go on the display shelf, in increasing order. What number is on the 50th tile on the shelf?"
+    ],
+    "answer": "198",
+    "aliases": [
+      "tile 198",
+      "one hundred ninety-eight",
+      "one hundred ninety eight",
+      "one hundred and ninety-eight",
+      "one hundred and ninety eight"
+    ],
+    "hints": [
+      "Find the first tile that gets both stamps. How many tiles have made it onto the shelf by then?",
+      "Each block of 12 contributes three tiles. How many full blocks supply the first 48 display tiles?"
+    ],
+    "solution": [
+      "Among the first 12 tiles, 4 and 8 have only a fish and 6 has only a wave. Tile 12 has both stamps, so it stays off the shelf.",
+      "Both stamping patterns repeat every 12 tiles. The first 16 blocks end at tile 192 and supply 48 display tiles. The next two are 196 and 198."
+    ],
+    "inputLabel": "Tile number",
+    "source": null
+  },
+  {
+    "date": "2027-01-09",
+    "title": "A pair of pearls",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "A magician hides two pearls under six cups labeled A through F, one pearl per chosen cup.",
+      "She points to four groups of cups in turn. The groups are ABC, BCD, CDE and BCF. Each group contains exactly one of the two pearls. Nothing moves between turns.",
+      "Which two cups hide the pearls? Enter their letters together."
+    ],
+    "answer": "BE",
+    "aliases": [
+      "EB",
+      "B E",
+      "E B",
+      "B, E",
+      "E, B",
+      "B,E",
+      "E,B",
+      "B and E",
+      "E and B",
+      "B & E",
+      "E & B"
+    ],
+    "hints": [
+      "Compare ABC with BCD. What do you know about A and D if swapping one for the other never changes the count?",
+      "Now compare BCD with CDE. If C hides a pearl, where could the second one go?"
+    ],
+    "solution": [
+      "ABC and BCD share B and C, so A and D must either both hide pearls or both be empty. Comparing BCD and CDE gives the same rule for B and E.",
+      "If C holds a pearl, A, B, D and E must be empty. The other pearl would be under F, giving BCF two pearls. So C is empty.",
+      "That leaves either A and D or B and E. Only B and E put one pearl in BCF."
+    ],
+    "inputLabel": "Two cup letters",
+    "source": null,
+    "board": {
+      "kind": "pearls",
+      "items": [
+        "ABC",
+        "BCD",
+        "CDE",
+        "BCF"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-10",
+    "title": "Two tide boards",
+    "genre": "Lateral",
+    "difficulty": 2,
+    "prompt": [
+      "Two vertical boards each spell PORTSIDE from bottom to top, with 20 cm between neighboring letter centers. The left board is bolted to a stone pier. The right one stands on a dock that floats freely up and down with the tide.",
+      "At dawn, a fixed horizontal beam from shore crosses the center of the T on both boards. The water rises 60 cm, then falls 20 cm.",
+      "Which two letters does the beam now hit? Read left to right."
+    ],
+    "answer": "TO",
+    "aliases": [
+      "T O",
+      "T, O",
+      "T,O",
+      "T and O",
+      "T-O"
+    ],
+    "hints": [
+      "Which board stays at the same height as the beam?",
+      "The floating board rises two letter spaces. Imagine sliding it upward past a pencil held still."
+    ],
+    "solution": [
+      "The pier and the beam stay put, so the left letter is still T. The dock rises 60 − 20 = 40 cm overall, carrying the right board up two letter spaces.",
+      "The fixed beam now hits the letter that started two places below T. Reading down from T gives R, then O. The pair is TO."
+    ],
+    "inputLabel": "Two letters",
+    "source": null
+  },
+  {
+    "date": "2027-01-11",
+    "title": "A hole in the paint",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "Build a solid 3 × 3 × 3 cube from 27 little cubes. Take out the middle cube of each horizontal layer, leaving a square tunnel from top to bottom.",
+      "Dip the remaining block in paint. Paint reaches every exposed face, including the tunnel walls, but never seeps between touching cubes. How many little cubes have exactly three painted faces?"
+    ],
+    "answer": "16",
+    "aliases": [
+      "sixteen",
+      "16 cubes",
+      "sixteen cubes"
+    ],
+    "hints": [
+      "Look at one horizontal layer as a ring of eight cubes.",
+      "Count the painted vertical faces of a corner cube and of a cube next to the hole. Then compare the three layers."
+    ],
+    "solution": [
+      "Every cube has two painted vertical faces. A corner has two outside faces. Each other cube has one outside face and one facing the tunnel.",
+      "Only the top and bottom layers get a third painted face. Each has eight cubes, so 16 cubes qualify."
+    ],
+    "inputLabel": "Number of cubes",
+    "source": null
+  },
+  {
+    "date": "2027-01-12",
+    "title": "The triangle booth",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "At a fair, a 10 cm stick has nine marks, one at each whole centimeter from 1 to 9. The attendant picks two different marks at random, with every pair equally likely, and cuts the stick at both.",
+      "You win if the three pieces can form a triangle with positive area. What is your chance of winning? Give an exact fraction."
+    ],
+    "answer": "1/6",
+    "aliases": [
+      "one sixth",
+      "one-sixth",
+      "1 in 6",
+      "1 out of 6",
+      "6 out of 36"
+    ],
+    "hints": [
+      "If the longest piece is 5 cm, could the other two pieces meet anywhere off that straight line?",
+      "Every piece must be at most 4 cm long. Which three whole lengths can still add up to 10?"
+    ],
+    "solution": [
+      "The longest side must be shorter than the other two together. Since all three add up to 10 cm, each must be shorter than 5 cm.",
+      "The only possible lengths are (4, 4, 2) and (4, 3, 3). In each case the odd piece out can go first, second or last along the stick. Each order gives a different pair of cuts.",
+      "There are 9 × 8 ÷ 2 = 36 pairs of marks. Six win, giving a chance of 6/36 = 1/6."
+    ],
+    "inputLabel": "Exact fraction",
+    "source": null
+  },
+  {
+    "date": "2027-01-13",
+    "title": "The lunch rush",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "Each lunch ticket shows a starter on one side and a side dish on the other. The starter is soup or salad. The side dish is a roll or an apple.",
+      "Seven tickets lie on the counter. You can see two soups, two salads, one roll and two apples. The cook claims that everyone who ordered soup also ordered a roll.",
+      "What is the smallest number of tickets you can choose now and turn over to settle the claim for sure, whatever is on the backs?"
+    ],
+    "answer": "4",
+    "aliases": [
+      "four",
+      "4 tickets",
+      "four tickets"
+    ],
+    "hints": [
+      "Which one combination of starter and side dish would prove the cook wrong?",
+      "A salad can go with either side dish. Which visible side dish is equally safe?"
+    ],
+    "solution": [
+      "Only soup paired with an apple would break the rule. Turn over both soups to check for apples and both apples to check for soup.",
+      "Either salad is safe with any side dish. The roll is safe with either starter. Each of the other four tickets could hide a violation, so all four need checking."
+    ],
+    "inputLabel": "Number of tickets",
+    "source": null
+  },
+  {
+    "date": "2027-01-14",
+    "title": "Through the blinds",
+    "genre": "Wordplay",
+    "difficulty": 3,
+    "prompt": [
+      "A shop sign uses the letters A, B, C, E, K, R and T once each. Through the vertical blinds, you can see only some of its letters at a time. You always read the visible letters from left to right, skipping any hidden ones.",
+      "From four different seats you see a support for a sprained wrist (5 letters), a holder for bicycles (4), a garden tool for gathering leaves (4) and a wager (3).",
+      "What seven-letter word is on the sign?"
+    ],
+    "answer": "BRACKET",
+    "aliases": [],
+    "hints": [
+      "Each small word tells you which letters must come before others. They needn’t be neighbors on the sign.",
+      "The wrist support is BRACE. The bicycle holder puts K after C, and the garden tool puts K before E."
+    ],
+    "solution": [
+      "The four views spell BRACE, RACK, RAKE and BET.",
+      "Start with B, R, A, C, E in that order. RACK puts K after C and RAKE puts it before E. That gives BRACKE.",
+      "BET puts the last unused letter, T, after E. The sign reads BRACKET."
+    ],
+    "inputLabel": "Seven-letter word",
+    "source": null
+  },
+  {
+    "date": "2027-01-15",
+    "title": "Traveling light",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "A hiker packs 50 grams of freeze-dried strawberries. The berries were 92% water by weight when fresh and are now 4% water by weight. The dryer removed only water.",
+      "How many grams of water did the dryer remove from these berries?"
+    ],
+    "answer": "550",
+    "aliases": [
+      "550g",
+      "550 g",
+      "550 grams",
+      "five hundred fifty",
+      "five hundred and fifty"
+    ],
+    "hints": [
+      "Which part of the berries weighs the same before and after drying?",
+      "Of the 50 grams in the pack, 2 grams are water. The other 48 grams made up what percentage of the fresh berries?"
+    ],
+    "solution": [
+      "The dried berries contain 48 grams of solids. Those same solids were 8% of the fresh weight, so 1% weighed 6 grams.",
+      "The fresh berries weighed 600 grams. The dryer removed 600 − 50 = 550 grams of water."
+    ],
+    "inputLabel": "Grams of water removed",
+    "source": null
+  },
+  {
+    "date": "2027-01-16",
+    "title": "Six days at the fair",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "A fair ran from Monday through Saturday. The carousel opened for four consecutive days, the puppet tent for three consecutive days and the skating rink for two consecutive days. Each attraction had just one run, entirely within the fair.",
+      "A visitor counted the open attractions each day. From Monday to Saturday the counts were 1, 2, 2, 1, 2, 1.",
+      "On which day did the carousel first open?"
+    ],
+    "answer": "Tuesday",
+    "aliases": [
+      "Tue",
+      "Tue.",
+      "Tues",
+      "Tues.",
+      "on Tuesday"
+    ],
+    "hints": [
+      "Which days must be part of every possible four-day run?",
+      "Only one attraction was open on Thursday. Where can the three-day puppet show fit if it has to miss Thursday?"
+    ],
+    "solution": [
+      "The carousel could start on Monday, Tuesday or Wednesday. All three possible runs include Thursday, so it was the only attraction open that day.",
+      "The puppet tent has to avoid Thursday. Only two days follow Thursday, so it ran Monday through Wednesday. That accounts for Monday’s only attraction.",
+      "The two Friday attractions must be the rink and the carousel. The rink missed Thursday, so its two days were Friday and Saturday. The carousel therefore joined the puppet tent on Tuesday and ran through Friday."
+    ],
+    "inputLabel": "Day of the week",
+    "source": null
+  },
+  {
+    "date": "2027-01-17",
+    "title": "The weaver’s border",
+    "genre": "Sequences",
+    "difficulty": 4,
+    "prompt": [
+      "A weaving pattern starts with a single gold stitch. G stands for gold and B for blue. On each pass, replace every G with GB and every B with G, all at once.",
+      "The first three passes give GB, GBG and GBGGB. After the tenth pass, how many pairs of neighboring stitches are both gold?"
+    ],
+    "answer": "33",
+    "aliases": [
+      "thirty-three",
+      "thirty three",
+      "33 pairs"
+    ],
+    "hints": [
+      "Each replacement starts with G. Which replacement also ends with G?",
+      "Count the blue stitches after nine passes. One of them might be at the very end, with no neighbor to its right."
+    ],
+    "solution": [
+      "Every new GG crosses a boundary between replacements. It happens precisely when a B in the previous pattern has a stitch to its right. That B turns into G, and the next replacement starts with G.",
+      "Each pass makes one blue stitch per old gold stitch and one gold stitch per old stitch of either color. The counts of blue stitches from the starting pattern through pass nine are 0, 1, 1, 2, 3, 5, 8, 13, 21, 34.",
+      "The last stitch alternates between G and B, starting with G. Pass nine ends in B, so only 33 of its 34 blue stitches produce a GG on pass ten."
+    ],
+    "inputLabel": "Number of gold pairs",
+    "source": null
+  },
+  {
+    "date": "2027-01-18",
+    "title": "Four points on a dial",
+    "genre": "Wordplay",
+    "difficulty": 2,
+    "prompt": [
+      "A dial has one letter at each compass point. Start at north and read all four clockwise to get a verb meaning to give off light. Start at south and read clockwise to get a word for one entry on a shopping list.",
+      "What word do you get if you start at west and read counterclockwise?"
+    ],
+    "answer": "TIME",
+    "aliases": [],
+    "hints": [
+      "The first two words use the same letters. Starting halfway around the dial swaps their two halves.",
+      "A single entry on a shopping list is an ITEM. Place its I at south and continue clockwise."
+    ],
+    "solution": [
+      "Reading ITEM clockwise from south puts I at south, T at west, E at north and M at east. Starting at north now gives EMIT, as in “Fireflies emit light.”",
+      "From west, the counterclockwise route goes west, south, east, north. Those letters spell TIME."
+    ],
+    "inputLabel": "Four-letter word",
+    "source": null
+  },
+  {
+    "date": "2027-01-19",
+    "title": "The penguin bell",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "Five penguins stand on North Rock, eight on East Rock and nine on West Rock.",
+      "Each time a bell rings, you choose two penguins on different rocks. Both swim to the third rock. You may ring the bell as many times as you like.",
+      "Only one rock can end up holding all 22 penguins. Which one?"
+    ],
+    "answer": "West",
+    "aliases": [
+      "W",
+      "West Rock",
+      "the west rock",
+      "on West Rock"
+    ],
+    "hints": [
+      "For a rock to end up empty alongside another rock, the difference between their counts must eventually reach zero.",
+      "At each ring, two counts drop by one and the third rises by two. By how much can the difference between two counts change?"
+    ],
+    "solution": [
+      "The difference between two rocks’ counts stays the same or changes by three. To finish with both rocks empty, their starting counts must differ by a multiple of three. Only North and East qualify, with 5 and 8. That leaves West.",
+      "To do it, send five North–East pairs to West. The counts are now 0, 3 and 19. Send one East–West pair to North to reach 2, 2 and 18. Two more North–East pairs put all 22 on West Rock."
+    ],
+    "inputLabel": "Rock name",
+    "source": null
+  },
+  {
+    "date": "2027-01-20",
+    "title": "A brighter minute",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "A 24-hour clock always shows four digits, including a leading zero. The digits 0 through 9 use 6, 2, 5, 5, 4, 5, 6, 3, 7 and 6 glowing bars respectively. Ignore the dots between hours and minutes.",
+      "Over a single change to the next minute, what is the largest possible increase in the total number of glowing bars? Include the change at midnight."
+    ],
+    "answer": "5",
+    "aliases": [
+      "five",
+      "5 bars",
+      "five bars"
+    ],
+    "hints": [
+      "The biggest gain when one digit advances comes from changing 7 to 8.",
+      "Compare a normal minute tick, a change of tens of minutes and a change of hour. A 9 turning into a 0 makes no net difference."
+    ],
+    "solution": [
+      "A single digit gains at most four bars, from 7 to 8. When the minutes roll over from a 9 to a 0, that digit gains nothing. A change within the same hour can therefore add at most four.",
+      "Going from 59 to 00 adds one bar. The hour can add at most four more. At the three changes where both hour digits turn, 09 to 10 loses four, 19 to 20 gains three, and 23 to 00 gains two.",
+      "From 07:59 to 08:00 the clock gains all five bars, so five is the maximum."
+    ],
+    "inputLabel": "Largest increase",
+    "source": null,
+    "board": {
+      "kind": "clock",
+      "items": []
+    }
+  },
+  {
+    "date": "2027-01-21",
+    "title": "The last skater",
+    "genre": "Lateral",
+    "difficulty": 3,
+    "prompt": [
+      "A narrow ice track runs 40 meters from its west gate to its east gate. Five skaters set off at the same instant, each skating at one meter per second. Their starting marks give the distance in meters from the west gate.",
+      "The amber, blue and gold jerseys start at 3, 12 and 28 respectively, heading east. The coral and violet jerseys start at 15 and 34 respectively, heading west.",
+      "Whenever two skaters meet, both instantly reverse direction. Nobody passes anyone. Each skater leaves on reaching a gate. Which jersey leaves last?"
+    ],
+    "answer": "coral",
+    "aliases": [
+      "coral jersey",
+      "the coral jersey"
+    ],
+    "hints": [
+      "If the skaters looked identical, could you tell a pair turning back from a pair passing straight through each other?",
+      "Find the order in which the gates are used by imagining straight paths. In reality a west exit always removes the westernmost remaining jersey."
+    ],
+    "solution": [
+      "At each meeting, one skater heads each way at the same speed as before. Ignoring jerseys, the exit times and gates are exactly what they would be if everyone skated straight through.",
+      "The eastbound paths take 37, 28 and 12 seconds. The westbound paths take 15 and 34 seconds. In time order the exits are east, west, east, west, east.",
+      "The real skaters stay in order from west to east, initially amber, blue, coral, gold, violet. Remove violet from the east end, amber from the west, gold from the east and blue from the west. Coral is last."
+    ],
+    "inputLabel": "Jersey color",
+    "source": null
+  },
+  {
+    "date": "2027-01-22",
+    "title": "The doubles ban",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "A magician fans out 24 cards numbered 1 through 24, one of each. She asks you to put some away so that no two of the remaining cards show a number and its double.",
+      "What’s the smallest number of cards you can put away?"
+    ],
+    "answer": "8",
+    "aliases": [
+      "eight",
+      "8 cards",
+      "eight cards"
+    ],
+    "hints": [
+      "Start with an odd number and keep doubling it. Which cards fall into the same group as 3?",
+      "The group 3, 6, 12, 24 contains two disjoint pairs of doubles. At least one card must go from each pair."
+    ],
+    "solution": [
+      "Start with each odd number and double it until you would pass 24. The groups with more than one card are (1, 2, 4, 8, 16), (3, 6, 12, 24), (5, 10, 20), (7, 14), (9, 18) and (11, 22).",
+      "In each group, pair the first two cards, then the next two if present. These eight pairs share no cards, so you must put away at least eight cards.",
+      "Take every second card in each group. This removes 2, 8, 6, 24, 10, 14, 18 and 22. No neighbors in a group survive together, so eight works."
+    ],
+    "inputLabel": "Cards to put away",
+    "source": null
+  },
+  {
+    "date": "2027-01-23",
+    "title": "Four rooftops",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "Pick four rooftops for a bird survey, one in each row and one in each column of a square block.",
+      "Reading across, the top row has 9, 8, 1 and 4 nests. The next has 8, 2, 7 and 3. The third has 4, 8, 2 and 6. The last has 1, 2, 9 and 5.",
+      "What is the greatest number of nests you can count on your four roofs?"
+    ],
+    "answer": "31",
+    "aliases": [
+      "thirty-one",
+      "thirty one",
+      "31 nests"
+    ],
+    "hints": [
+      "Start with the best roof in each row, ignoring the column rule. What score would that give?",
+      "One roof must be in the last column. Which row sacrifices the fewest nests to use that column?"
+    ],
+    "solution": [
+      "The row maxima are 9, 8, 8 and 9, totaling 34. Picking the last column costs 5, 5, 2 or 4 nests in the respective rows.",
+      "The best bet is to spend two in row three. Rows one and two both want column one, so at least one more nest is lost. Using any other row for the last column already costs at least four.",
+      "Choose columns 2, 1, 4 and 3 in row order. That gives 8 + 8 + 6 + 9 = 31, reaching the upper bound."
+    ],
+    "inputLabel": "Most nests",
+    "source": null,
+    "board": {
+      "kind": "roofs",
+      "items": [
+        "9814",
+        "8273",
+        "4826",
+        "1295"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-24",
+    "title": "The sled dog podium",
+    "genre": "Deduction",
+    "difficulty": 4,
+    "prompt": [
+      "Five dogs race with no ties. Three fans predict the first three finishers, in order.",
+      "The first fan picks Milo, Tuck, Poppy. The second picks Milo, Tuck, Fern. The third picks Tuck, Scout, Fern.",
+      "Each fan names exactly two of the three dogs on the podium. Of those two, exactly one is in the correct place. Which dog finishes second?"
+    ],
+    "answer": "Scout",
+    "aliases": [],
+    "hints": [
+      "The first two fans differ only in their picks for third. What does that imply about whether Poppy and Fern made the podium?",
+      "If Poppy and Fern both made it, neither can be third. What would the third fan have guessed correctly in that case?"
+    ],
+    "solution": [
+      "The first two fans name the same number of medalists, so Poppy and Fern are either both on the podium or both off it. Neither can be third. If one were third, one fan would have an extra correct place.",
+      "If both made the podium, they would take first and second. The third fan would have Tuck wrong in first, Scout wrong in second and Fern wrong in third. That’s impossible.",
+      "The podium therefore holds Milo, Tuck and Scout. If Tuck were second, the third fan would again have no correct place. So the first two fans got Milo right in first. The third fan’s only correct place must be Scout in second, leaving Tuck third."
+    ],
+    "inputLabel": "Dog’s name",
+    "source": null
+  },
+  {
+    "date": "2027-01-25",
+    "title": "A shorter show",
+    "genre": "Numbers",
+    "difficulty": 2,
+    "prompt": [
+      "The songs on a radio show’s playlist average exactly 3 minutes apiece. The producer drops a single 7-minute song. Now the remaining songs average exactly 2 minutes 40 seconds.",
+      "How many songs were on the original playlist?"
+    ],
+    "answer": "13",
+    "aliases": [
+      "thirteen",
+      "13 songs",
+      "thirteen songs"
+    ],
+    "hints": [
+      "Imagine budgeting exactly 3 minutes for each song. How far over budget is the long song?",
+      "The remaining songs run an average of 20 seconds under budget. How many such savings cover the extra 4 minutes?"
+    ],
+    "solution": [
+      "Budget 3 minutes per song. The long song runs 4 minutes over budget. Since the original playlist fits the budget exactly, the other songs together must run 240 seconds under.",
+      "The other songs average 20 seconds under, so there are 240 ÷ 20 = 12 of them. Including the dropped song gives 13."
+    ],
+    "inputLabel": "Original number of songs",
+    "source": null
+  },
+  {
+    "date": "2027-01-26",
+    "title": "The music shop marquee",
+    "genre": "Wordplay",
+    "difficulty": 3,
+    "prompt": [
+      "A music shop has five flip panels. With every panel facing forward the sign reads PIANO. Flip them all and it reads FLUTE. Each panel flips independently and stays in its own position.",
+      "A gust leaves the sign showing a new word. Compared with PIANO, exactly three letters match in the same positions. Compared with each of PITCH, BEATS and BLUES, exactly one letter matches in the same position.",
+      "What word is on the sign?"
+    ],
+    "answer": "PLANE",
+    "aliases": [],
+    "hints": [
+      "Write PIANO above FLUTE. PITCH can match only the P in position 1 or the I in position 2.",
+      "BEATS can match only A in position 3 or T in position 4. Exactly one match means those two panels read either AN or UT."
+    ],
+    "solution": [
+      "PITCH has exactly one match among P and I, so the first two panels contribute one of the three matches with PIANO. The last three panels must contribute two.",
+      "BEATS can match only A in third place or T in fourth. Exactly one match allows AN or UT. With UT, only the final O could still match PIANO, so we need AN. Those two matches force the last letter to be E.",
+      "BLUES can match only L in second place or U in third. The third letter is A, so the second is L. PITCH must therefore match P in first place. The sign reads PLANE."
+    ],
+    "inputLabel": "Five-letter word",
+    "source": null,
+    "board": {
+      "kind": "panels",
+      "items": [
+        "PIANO",
+        "FLUTE",
+        "PITCH",
+        "BEATS",
+        "BLUES"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-27",
+    "title": "One smudged label",
+    "genre": "Deduction",
+    "difficulty": 3,
+    "prompt": [
+      "A clerk weighed four parcels two at a time, once for each of the six possible pairs. One label got wet. The five readable weights are 9, 11, 17, 20 and 22 kilograms.",
+      "What weight was on the sixth label?"
+    ],
+    "answer": "14",
+    "aliases": [
+      "fourteen",
+      "14 kg",
+      "14kg",
+      "14 kilograms",
+      "fourteen kilograms"
+    ],
+    "hints": [
+      "If one weighing uses two parcels, there is another weighing that uses exactly the other two.",
+      "The six labels can be grouped into three pairs with the same total. Two of those pairs must still be readable."
+    ],
+    "solution": [
+      "Pair each weighing with the weighing of the two parcels left out. Each pair adds up to the total weight of all four parcels.",
+      "Among the readable labels, the only sum that occurs twice is 31, from 9 + 22 and 11 + 20. The remaining 17 needs a partner of 31 − 17 = 14.",
+      "For example, parcels weighing 3, 6, 8 and 14 kilograms produce exactly those six labels."
+    ],
+    "inputLabel": "Weight in kilograms",
+    "source": null
+  },
+  {
+    "date": "2027-01-28",
+    "title": "The ice cream cart",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "Six friends want one scoop each. Each will take either of two flavors.",
+      "Their pairs are almond or coconut, mint or lemon, coconut or vanilla, lemon or vanilla, almond or mint, and vanilla or mint.",
+      "Each tub holds plenty of one flavor. What is the fewest tubs the vendor can open to please everyone?"
+    ],
+    "answer": "3",
+    "aliases": [
+      "three",
+      "3 tubs",
+      "three tubs"
+    ],
+    "hints": [
+      "Find the three friends whose choices are all among mint, lemon and vanilla.",
+      "If you open just one of those three flavors, which pair would that leave out?"
+    ],
+    "solution": [
+      "The pairs mint or lemon, lemon or vanilla, and vanilla or mint require at least two of those three flavors. Whichever single flavor you picked, one pair would leave it out.",
+      "The friend who wants almond or coconut needs a separate tub. Three tubs suffice because almond, mint and vanilla cover every pair."
+    ],
+    "inputLabel": "Number of tubs",
+    "source": null
+  },
+  {
+    "date": "2027-01-29",
+    "title": "The contrary scoreboard",
+    "genre": "Sequences",
+    "difficulty": 3,
+    "prompt": [
+      "An arcade scoreboard starts at zero. On turn 1 it changes by 1 point, on turn 2 by 2 points, and so on. If the score at the start of a turn is even, subtract that turn’s number. If it’s odd, add it.",
+      "Zero is even, and scores can go below zero. What does the board show after turn 2027?"
+    ],
+    "answer": "2028",
+    "aliases": [
+      "2028 points",
+      "2,028 points",
+      "two thousand twenty-eight",
+      "two thousand and twenty-eight",
+      "two thousand twenty eight",
+      "two thousand and twenty eight"
+    ],
+    "hints": [
+      "Write down the first eight scores, keeping the plus and minus signs beside the turn numbers.",
+      "Group the turns in fours starting with turn 1. Starting from zero, what do the four changes in each group add up to?"
+    ],
+    "solution": [
+      "The first four scores are −1, 1, 4 and 0. Starting from zero on any odd-numbered turn, the first subtraction leaves an odd score. Adding the next even number keeps it odd, and adding the next odd number makes it even. The fourth change is a subtraction.",
+      "The four signs are therefore minus, plus, plus, minus. The first two changes give a net gain of 1 and the next two a net loss of 1. Every full block returns to zero.",
+      "Turn 2024 ends a full block. The last three changes give −2025 + 2026 + 2027 = 2028."
+    ],
+    "inputLabel": "Final score",
+    "source": null
+  },
+  {
+    "date": "2027-01-30",
+    "title": "Eight slips, nine words",
+    "genre": "Wordplay",
+    "difficulty": 4,
+    "prompt": [
+      "Fill a 4 × 4 square with letters. The four rows read from left to right and the four columns read from top to bottom must use each of these words exactly once.",
+      "ABLE, ELSE, EYES, GATE, GOES, OBEY, SETS, TEST.",
+      "The top row contains a T. What word runs diagonally from the upper right corner to the lower left?"
+    ],
+    "answer": "EELS",
+    "aliases": [],
+    "hints": [
+      "The top row and the first column must be different words that start with the same letter.",
+      "Of the words containing T, only GATE shares its first letter with another word. Once the top row is in place, look at the second row to settle which E word goes down the right edge."
+    ],
+    "solution": [
+      "The top row contains T, so it is GATE, SETS or TEST. The first column must start with the same letter. Only GATE has a partner, GOES.",
+      "Below GATE, the second row starts with O, so it is OBEY. The right column now begins EY, forcing EYES. The third row starts with E and must be ELSE. The last row is SETS.",
+      "The rows GATE, OBEY, ELSE, SETS give columns GOES, ABLE, TEST, EYES. Reading down and left from the top right gives E, E, L, S."
+    ],
+    "inputLabel": "Diagonal word",
+    "source": null,
+    "board": {
+      "kind": "words",
+      "items": [
+        "ABLE",
+        "ELSE",
+        "EYES",
+        "GATE",
+        "GOES",
+        "OBEY",
+        "SETS",
+        "TEST"
+      ]
+    }
+  },
+  {
+    "date": "2027-01-31",
+    "title": "The long way home",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "A plaza is paved with a 5 × 5 grid of square tiles. A fountain takes up the center tile. Start at the top left and finish at the bottom right.",
+      "Each step takes you to a tile that shares an edge with your current tile. You may never step onto the fountain or visit a tile twice. Counting the start and finish, what’s the most tiles you can visit?"
+    ],
+    "answer": "23",
+    "aliases": [
+      "twenty-three",
+      "twenty three",
+      "23 tiles"
+    ],
+    "hints": [
+      "Color the plaza like a checkerboard. What color are the two corners?",
+      "Every step changes color. A walk between these corners must visit an odd number of tiles. Can you leave just one usable tile unvisited?"
+    ],
+    "solution": [
+      "On a checkerboard, the start and finish have the same color. Every step switches colors, so the walk must have an even number of steps and an odd number of visited tiles. There are 24 usable tiles, which puts the limit at 23.",
+      "Here is a walk that reaches it. Go right 4, down 3, left 1, up 2 and left 3. Then go down 1, right 1, down 1, left 1, down 1 and right 4. The 22 steps visit 23 different tiles."
+    ],
+    "inputLabel": "Most tiles visited",
+    "source": null,
+    "board": {
+      "kind": "plaza",
+      "items": []
+    }
+  }
+]
