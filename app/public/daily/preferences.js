@@ -18,7 +18,7 @@
     root.classList.toggle('contrast-high', stored('puddle.a11y.contrast') === '1' || system.contrast.matches);
     root.classList.toggle('reduce-motion', stored('puddle.a11y.motion') === '1' || system.motion.matches);
     root.classList.toggle('font-readable', stored('puddle.a11y.font') === '1');
-    chromeColor.content = dark ? '#171719' : '#ffffff';
+    chromeColor.content = dark ? '#11131d' : '#ffffff';
   }
   apply();
   for (const query of Object.values(system)) query.addEventListener('change', apply);

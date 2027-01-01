@@ -20,6 +20,9 @@ merge. At release time it is renamed to the new version with a date. See
 - Separate dev, QA and production configuration with database identity checks and read-only readiness/smoke checks.
 - Operator-only publisher that validates reviewed drafts and opens a draft PR containing only a new puzzle and provenance; no automatic merge or production writes.
 
+### Changed
+- The daily puzzle, archive and Classic pages now share the blue Puddle identity, with a connected maze on the daily puzzle, an illustrated archive and updated icons and link previews.
+
 ### Fixed
 - Puzzle sync rejects null payloads and refuses empty-archive reconciliation.
 - Admin-role migration blocks privilege escalation through INSERT as well as UPDATE.

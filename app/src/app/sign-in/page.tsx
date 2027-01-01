@@ -56,12 +56,8 @@ export default function SignInPage() {
           </a>
         </div>
 
-        <p className="text-[13px] italic text-ink-muted tracking-[0.15px] mb-4">
-          A formality
-        </p>
-
-        <h1 className="text-[60px] font-medium leading-[1.0] tracking-[-1.2px] mb-6">
-          Sign in to <em className="italic text-ink-soft">the</em> column.
+        <h1 className="text-[clamp(2.4rem,9vw,3.25rem)] font-medium leading-[1.04] tracking-tight mb-7">
+          Sign in to Puddle
         </h1>
 
         <div className="flex flex-col items-center gap-3">
@@ -111,7 +107,7 @@ export default function SignInPage() {
           </button>
         </div>
 
-        <p className="mt-6 text-[14px] italic text-ink-muted leading-relaxed max-w-[340px] mx-auto">
+        <p className="mt-6 text-[14px] text-ink-muted leading-relaxed max-w-[340px] mx-auto">
           We store your display name and email to save your solving record. No puzzle results are sold or shared.
         </p>
       </div>

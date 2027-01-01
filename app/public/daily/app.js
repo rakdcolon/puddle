@@ -19,7 +19,10 @@ function node(tag, className, text) {
   if (text != null) result.textContent = text;
   return result;
 }
+// Arrow and close icons from Tabler Icons (MIT, tabler-license.txt).
 const drawings = {
+  arrow:'<path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" />',
+  close:'<path d="M18 6l-12 12" /><path d="M6 6l12 12" />',
   pencil:'<path d="m15 4 5 5M4 16l12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1z"/>',
   expand:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>',
   search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
@@ -92,7 +95,7 @@ function workspace(p) {
   function openExpanded(){
     const placeholder=document.createComment('workspace'),dlg=node('dialog','expanded-workspace');
     frame.before(placeholder);
-    const close=button('icon-button close-expanded','×',()=>dlg.close());close.setAttribute('aria-label','Close expanded workspace');
+    const close=button('icon-button close-expanded','',()=>dlg.close());close.append(icon('close'));close.setAttribute('aria-label','Close expanded workspace');
     dlg.setAttribute('aria-label','Expanded puzzle workspace');dlg.append(frame);bar.append(close);zoom.hidden=true;
     document.body.append(dlg);dlg.showModal();close.focus();
     dlg.addEventListener('close',()=>{placeholder.replaceWith(frame);close.remove();zoom.hidden=false;dlg.remove();zoom.focus();},{once:true});
@@ -113,10 +116,17 @@ function card(p) {
 }
 function archivePreview(date) {
   const section=node('section','archive-preview'),bar=node('div','section-heading');
-  const h=node('h2','','From the archive');bar.append(h,link('View archive','archive','archive-link'));
+  const h=node('h2','','From the archive');
+  const browse=link('View archive','archive','archive-link');
+  browse.append(icon('arrow'));bar.append(h,browse);
   const list=node('div','card-grid');
   for(const p of calendar.editions.filter(item=>item.date!==date&&item.date<date).slice(0,3))list.append(card(p));
   section.append(bar,list);return list.childElementCount?section:null;
+}
+function headerArt(){
+  const art=node('span','header-art');
+  art.setAttribute('aria-hidden','true');
+  return art;
 }
 function renderPuzzle(p,isDaily) {
   const section=node('article','daily');
@@ -135,7 +145,7 @@ function renderPuzzle(p,isDaily) {
   const level=node('span','',levels[p.difficulty]);
   level.title='Difficulty '+p.difficulty+' of 5';
   paintStatus();tags.append(node('span','',p.genre),level,state);
-  header.append(meta,heading,tags);
+  header.append(headerArt(),meta,heading,tags);
   const prompt=node('div','prompt');
   p.prompt.forEach((line,i)=>prompt.append(node('p',p.prompt.length>1&&i===p.prompt.length-1?'question-last':'',line)));
   const controls=node('div','solve-host');renderSolve(controls,p,paintStatus);
@@ -155,7 +165,9 @@ function renderPuzzle(p,isDaily) {
 }
 function renderArchive() {
   const section=node('section','archive-page');
-  section.append(node('h1','puzzle-title','Puzzle archive'));
+  const header=node('header','archive-header');
+  header.append(headerArt(),node('h1','puzzle-title','Puzzle archive'));
+  section.append(header);
   const filters=node('div','filters');
   const searchWrap=node('label','search-field'),search=node('input');
   search.type='search';search.placeholder='Search puzzles';search.setAttribute('aria-label','Search puzzles');searchWrap.append(icon('search'),search);

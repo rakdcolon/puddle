@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import LogoMark from '@/components/layout/LogoMark'
 import type { PublicPuzzle, Solve, HintPacing } from '@/types'
 import { getTodayNY } from '@/lib/utils/dates'
 import { calcXP, totalXpToLevel } from '@/lib/utils/xp'
@@ -169,7 +170,7 @@ export default function PuzzleApp({ puzzle, initialSolve, issueNo = 1, vol = 1, 
         const newStreak = (streakBeforeToday ?? 0) + 1
         setPuddlePresence({
           details: "Solved today's puzzle",
-          state: newStreak >= 2 ? `🔥 ${newStreak}-day streak` : 'Daily brain teaser',
+          state: newStreak >= 2 ? `${newStreak}-day streak` : 'Daily brain teaser',
         })
       } else {
         setStatus('wrong')
@@ -258,7 +259,7 @@ export default function PuzzleApp({ puzzle, initialSolve, issueNo = 1, vol = 1, 
   return (
     <div
       className="flex flex-col"
-      style={{ background: 'var(--color-bg)', fontFeatureSettings: '"ss01","cv02"' }}
+      style={{ background: 'var(--color-bg)' }}
     >
       {/* ─── Header ─── */}
       <PuzzleHeader
@@ -308,7 +309,6 @@ export default function PuzzleApp({ puzzle, initialSolve, issueNo = 1, vol = 1, 
                   key={i}
                   className="mb-3"
                   style={isDataLine ? {
-                    fontFamily: '"Crimson Pro", Georgia, serif',
                     fontVariantNumeric: 'tabular-nums',
                     background: 'var(--color-paper)',
                     border: '1px solid var(--color-hair)',
@@ -520,7 +520,7 @@ export default function PuzzleApp({ puzzle, initialSolve, issueNo = 1, vol = 1, 
               disabled={!answer.toString().trim() || isFinished || submitting}
               className="transition-all duration-[180ms] font-medium hover:-translate-y-[2px] active:scale-[0.96] active:translate-y-0"
               style={{
-                background: 'var(--color-ink)',
+                background: 'var(--color-accent)',
                 color: 'var(--color-paper)',
                 borderRadius: 14,
                 padding: compact ? '10px 18px' : '12px 22px',
@@ -628,28 +628,9 @@ function PuzzleHeader({ issueNo, vol, compact }: { issueNo: number; vol: number;
         aria-label="puddle — back to today"
         style={{ color: 'inherit' }}
       >
-        <span
-          aria-hidden="true"
-          style={{
-            width: 20, height: 20,
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gridTemplateRows: '1fr 1fr',
-            gap: '2px',
-            borderRadius: '3px',
-            overflow: 'hidden',
-          }}
-        >
-          <i style={{ background: 'var(--color-ink)', display: 'block' }} />
-          <i style={{ background: 'var(--color-accent)', display: 'block' }} />
-          <i style={{ background: 'var(--color-accent)', display: 'block' }} />
-          <i style={{ background: 'var(--color-ink)', display: 'block' }} />
-        </span>
-        <div>
-          <div style={{ fontSize: 18, fontWeight: 500, letterSpacing: '-0.3px', lineHeight: 1 }}>puddle</div>
-          <div className="italic text-ink-muted" style={{ fontSize: 11.5, marginTop: 1 }}>
-            Vol. {String(vol).padStart(2, '0')} <span style={{ color: 'var(--color-accent)' }}>·</span> No. {issueNo}
-          </div>
+        <LogoMark size={24} />
+        <div className="text-ink-muted text-xs tabular-nums">
+          Vol. {String(vol).padStart(2, '0')} <span className="text-accent">·</span> No. {issueNo}
         </div>
       </a>
     </div>
@@ -823,17 +804,16 @@ function PostSolvePanel({
   const [copied, setCopied] = useState(false)
 
   function handleShare() {
-    // 🟫🟧 / 🟧🟫 mirrors the puddle logo: brown ink + terracotta accent squares.
     const lines = [
-      `🟫🟧 Puddle · No. ${issueNo}`,
-      `🟧🟫 ${title}`,
+      `Puddle · No. ${issueNo}`,
+      title,
       '',
     ]
     if (status === 'correct') {
       const hintPart = hintLevel > 0 ? ` · ${hintLevel} hint${hintLevel === 1 ? '' : 's'}` : ''
-      lines.push(`✅ Solved${hintPart}`)
+      lines.push(`Solved${hintPart}`)
       const streak = streakBeforeToday !== undefined ? streakBeforeToday + 1 : 0
-      if (showStreak && streak >= 2) lines.push(`🔥 ${streak}-day streak`)
+      if (showStreak && streak >= 2) lines.push(`${streak}-day streak`)
     } else {
       lines.push('Revealed')
     }
@@ -884,7 +864,7 @@ function PostSolvePanel({
             className="animate-reveal"
             style={{ fontSize: 13, marginTop: 5, color: 'var(--color-accent)', fontStyle: 'italic' }}
           >
-            🔥 {streakBeforeToday + 1}-day streak
+            {streakBeforeToday + 1}-day streak
           </div>
         )}
         {status === 'correct' && earnedXp !== null && (
@@ -954,7 +934,7 @@ function PostSolvePanel({
           href={href}
           className="flex items-center gap-2 font-medium no-underline transition-all duration-[180ms] hover:-translate-y-px"
           style={{
-            background: 'var(--color-ink)',
+            background: 'var(--color-accent)',
             color: 'var(--color-paper)',
             borderRadius: 14,
             padding: compact ? '10px 18px' : '12px 20px',

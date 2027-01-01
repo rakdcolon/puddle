@@ -58,5 +58,5 @@ export const MessageFlags = {
   EPHEMERAL: 1 << 6, // 64 — only the invoking user sees the reply
 } as const
 
-// Puddle accent (#b85a3e) for embed sidebars.
-export const PUDDLE_ACCENT = 0xb85a3e
+// Puddle accent (#0712ba) for embed sidebars.
+export const PUDDLE_ACCENT = 0x0712ba
