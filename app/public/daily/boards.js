@@ -430,6 +430,307 @@ function palindrome(board) {
   return description('Letter pairs', 'Try a letter in any space. Matching positions mirror each other. Remove a pair to see what remains.');
 }
 
+function dinnerSeats(board, initial) {
+  const names = [...initial];
+  const places = ['top', 'upper right', 'lower right', 'bottom', 'lower left', 'upper left'];
+  const table = element('div', 'pb-rim');
+  table.setAttribute('role', 'group');
+  table.setAttribute('aria-label', 'Seats clockwise around the dinner table');
+  table.style.background = pale;
+  table.style.marginBlock = '1.6rem';
+  const guides = svg('svg', {viewBox:'0 0 100 100', width:'100%', height:'100%', 'aria-hidden':'true'});
+  let picked = null;
+  const seats = names.map((_, i) => {
+    const seat = button('pb-tile pb-bead', '', () => {
+      if (picked === null) {
+        picked = i;
+        draw(names[i] + ' selected');
+      } else {
+        const j = picked;
+        picked = null;
+        [names[i], names[j]] = [names[j], names[i]];
+        draw(i === j ? 'Selection cleared' : names[i] + ' and ' + names[j] + ' swapped');
+      }
+    });
+    const angle = i * Math.PI / 3 - Math.PI / 2;
+    const x = 50 + 50 * Math.cos(angle), y = 50 + 50 * Math.sin(angle);
+    if (i < 3) guides.append(stroke(x, y, 100 - x, 100 - y, line, 0.65, {'stroke-dasharray':'2 2'}));
+    seat.style.left = x + '%';
+    seat.style.top = y + '%';
+    seat.style.width = 'max(3rem, 26%)';
+    return seat;
+  });
+  table.append(guides, ...seats);
+  board.append(table);
+  const status = toolbar(board, [['Reset', () => {
+    names.splice(0, names.length, ...initial);
+    picked = null;
+    draw('Seats reset');
+  }]]);
+  function draw(message) {
+    seats.forEach((seat, i) => {
+      seat.textContent = names[i];
+      seat.setAttribute('aria-label', names[i] + ', ' + places[i] + ', facing ' + names[(i + 3) % 6]);
+      seat.setAttribute('aria-pressed', String(i === picked));
+    });
+    status.textContent = message;
+  }
+  draw('Choose two to swap');
+  return description('Dinner table', 'Choose two names to swap seats. Dotted lines join opposite seats.');
+}
+
+function pearlCups(board, groups) {
+  const letters = 'ABCDEF';
+  const picked = new Set();
+  const cups = element('div', 'pb-grid');
+  cups.setAttribute('role', 'group');
+  cups.setAttribute('aria-label', 'Place up to two pearls under different cups');
+  cups.style.gridTemplateColumns = 'repeat(3, 1fr)';
+  cups.style.width = 'min(100%, 16rem)';
+  const counts = element('div', 'pb-grid');
+  counts.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+  counts.style.width = 'min(100%, 20rem)';
+  counts.setAttribute('role', 'status');
+  const readings = groups.map(() => element('p', 'pb-captionline'));
+  counts.append(...readings);
+  const nodes = Array.from(letters, letter => {
+    const cup = button('pb-tile', undefined, () => {
+      if (picked.has(letter)) picked.delete(letter);
+      else if (picked.size < 2) picked.add(letter);
+      else {
+        status.textContent = 'Remove a pearl first';
+        return;
+      }
+      draw();
+    });
+    const shape = svg('svg', {viewBox:'0 0 44 34', width:44, height:34, 'aria-hidden':'true'});
+    shape.style.display = 'block';
+    shape.style.margin = '.2rem auto';
+    shape.append(svg('path', {d:'M5 30 L10 7 Q10.5 4 14 4 H30 Q33.5 4 34 7 L39 30 Z M2 30 H42',
+      fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+    const pearl = svg('circle', {cx:22, cy:21, r:5, fill:'currentColor'});
+    shape.append(pearl);
+    cup.append(shape, element('span', '', letter));
+    cups.append(cup);
+    return {cup, pearl, letter};
+  });
+  board.append(cups, counts);
+  const status = toolbar(board, [['Reset', () => { picked.clear(); draw(); }]]);
+  function draw() {
+    for (const {cup, pearl, letter} of nodes) {
+      const selected = picked.has(letter);
+      cup.setAttribute('aria-pressed', String(selected));
+      cup.setAttribute('aria-label', 'Cup ' + letter + (selected ? ', with a pearl' : ', empty'));
+      cup.setAttribute('aria-disabled', String(picked.size === 2 && !selected));
+      pearl.setAttribute('visibility', selected ? 'visible' : 'hidden');
+    }
+    groups.forEach((group, i) => {
+      const count = Array.from(group).filter(letter => picked.has(letter)).length;
+      readings[i].textContent = group + ' · ' + countLabel(count, 'pearl');
+    });
+    status.textContent = picked.size + ' of 2 placed';
+  }
+  draw();
+  return description('Pearl cups', 'Choose two cups to try a pair. Select a cup again to remove its pearl. Each group needs one pearl.');
+}
+
+function stationClock(board) {
+  const bars = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const segments = [[3,2,17,2],[19,4,19,18],[19,22,19,36],[3,38,17,38],
+    [1,22,1,36],[1,4,1,18],[3,20,17,20]];
+  const face = diagram('Four-digit clock', '0 0 132 52');
+  face.style.maxWidth = '19rem';
+  const digits = [5,35,77,107].map(x => segments.map(([a,b,c,d]) => {
+    const bar = stroke(x+a,b+6,x+c,d+6,accent,3);
+    face.append(bar);
+    return bar;
+  }));
+  for (const cy of [18,34]) face.append(svg('circle',{cx:66,cy,r:1.8,fill:ink}));
+  board.append(face);
+  let minutes = 12 * 60;
+  const status = toolbar(board, [
+    ['−1 h', () => setTime(minutes-60)], ['−1 min', () => setTime(minutes-1)],
+    ['+1 min', () => setTime(minutes+1)], ['+1 h', () => setTime(minutes+60)],
+  ]);
+  function setTime(value) {
+    minutes = (value + 1440) % 1440;
+    const time = [Math.floor(minutes / 60),minutes % 60].map(v=>String(v).padStart(2,'0'));
+    const label = time.join(':');
+    const active = Array.from(time.join(''), d=>bars[Number(d)]);
+    digits.forEach((digit,i) => digit.forEach((bar,j) => {
+      bar.setAttribute('opacity',active[i].includes('abcdefg'[j])?'1':'0.08');
+    }));
+    face.setAttribute('aria-label',label);
+    status.textContent = label + ' · ' + active.join('').length + ' bars';
+  }
+  setTime(minutes);
+  return description('Clock','Step forward or back to compare the number of lit bars.');
+}
+
+function rooftops(board, rows) {
+  const grid = element('div','pb-grid pb-letters');
+  const chosen = new Set();
+  const cells = Array.from(rows.join(''), (value,i) => {
+    const r = Math.floor(i / 4), c = i % 4;
+    const cell = button('pb-tile',value,() => {
+      if (!chosen.delete(i)) {
+        for (const k of chosen) if (Math.floor(k / 4) === r || k % 4 === c) chosen.delete(k);
+        chosen.add(i);
+      }
+      draw();
+    });
+    cell.setAttribute('aria-label','Row '+(r+1)+', column '+(c+1)+', '+countLabel(Number(value),'nest'));
+    grid.append(cell);
+    return cell;
+  });
+  board.append(grid);
+  const status = toolbar(board,[['Reset',() => { chosen.clear(); draw(); }]]);
+  function draw() {
+    cells.forEach((cell,i)=>cell.setAttribute('aria-pressed',String(chosen.has(i))));
+    const total = [...chosen].reduce((sum,i)=>sum + Number(cells[i].textContent),0);
+    status.textContent = countLabel(chosen.size,'roof')+' · '+countLabel(total,'nest');
+  }
+  draw();
+  return description('Rooftops','Pick a roof. A new choice replaces any pick in its row or column.');
+}
+
+function flipPanels(board, [front, back, ...other]) {
+  const row = element('div','pb-digits');
+  const flipped = new Set();
+  const keys = Array.from(front,(letter,i) => {
+    const key = button('pb-tile',letter,() => {
+      if (!flipped.delete(i)) flipped.add(i);
+      draw();
+    });
+    row.append(key);
+    return key;
+  });
+  const counts = element('div','pb-grid');
+  counts.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+  counts.style.width='min(100%,18rem)';
+  board.append(row,counts);
+  const status = toolbar(board,[['Reset',() => { flipped.clear(); draw(); }]]);
+  function draw() {
+    let word = '';
+    keys.forEach((key,i) => {
+      const letter = flipped.has(i) ? back[i] : front[i];
+      key.textContent = letter;
+      key.setAttribute('aria-label','Panel '+(i+1)+', '+letter);
+      key.setAttribute('aria-pressed',String(flipped.has(i)));
+      word += letter;
+    });
+    const results = [front,...other].map(target => {
+      const n = Array.from(target).filter((letter,i)=>word[i]===letter).length;
+      return target+' · '+n;
+    });
+    counts.replaceChildren(...results.map(text=>element('p','pb-captionline',text)));
+    status.textContent = word;
+    status.setAttribute('aria-label',word+', matching positions '+results.join(', '));
+  }
+  draw();
+  return description('Flip sign','Flip a panel to compare the sign with each word. Only exact positions count.');
+}
+
+function wordRows(board, words) {
+  const grid = element('div','pb-grid pb-letters');
+  grid.style.width='min(100%,13rem)';
+  const squares = Array.from({length:16},(_,i) => {
+    const cell = element('span','pb-tile');
+    cell.style.fontSize='1.2rem';
+    cell.style.lineHeight='2rem';
+    if (i%4 + Math.floor(i/4) === 3) cell.style.background = pale;
+    grid.append(cell);
+    return cell;
+  });
+  const rows = [];
+  const bank = element('div','pb-grid');
+  bank.style.gridTemplateColumns='repeat(auto-fit,minmax(4rem,1fr))';
+  bank.style.width='min(100%,20rem)';
+  const keys = words.map(word => {
+    const key = button('pb-tile',word,() => {
+      const index = rows.indexOf(word);
+      if (index >= 0) rows.splice(index,1);
+      else if (rows.length < 4) rows.push(word);
+      draw();
+    });
+    key.style.fontSize='.9rem';
+    bank.append(key);
+    return key;
+  });
+  board.append(grid,bank);
+  const status = toolbar(board,[['Reset',() => { rows.length=0; draw(); }]]);
+  function draw() {
+    squares.forEach((cell,i)=>{ cell.textContent = rows[Math.floor(i/4)]?.[i%4] ?? ''; });
+    keys.forEach((key,i)=>{
+      const selected = rows.includes(words[i]);
+      key.setAttribute('aria-pressed',String(selected));
+      key.setAttribute('aria-disabled',String(!selected && rows.length===4));
+    });
+    status.textContent = rows.length ? rows.join(' · ') : 'Choose the first row';
+  }
+  draw();
+  return description('Word square','Choose the rows in order. Select a word again to remove it. The shaded cells mark the diagonal.');
+}
+
+function plaza(board) {
+  const grid = element('div','pb-grid');
+  grid.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';
+  grid.style.width='min(100%,17rem)';
+  grid.style.gap='.3rem';
+  const path = [0];
+  const tiles = Array.from({length:25},(_,i) => {
+    const tile = button('pb-tile','',() => {
+      const here = path.at(-1);
+      if (i === here && path.length>1) path.pop();
+      else if (here === 24) { status.textContent='At the finish. Undo to change the path.'; return; }
+      else if (path.includes(i)) { status.textContent='Already visited'; return; }
+      else if (Math.abs(i%5 - here%5) + Math.abs(Math.floor(i/5) - Math.floor(here/5)) === 1) path.push(i);
+      else { status.textContent='Choose a tile that shares an edge.'; return; }
+      draw();
+    });
+    if (i === 12) {
+      tile.disabled=true;
+      tile.textContent='×';
+      tile.setAttribute('aria-label','Fountain');
+      tile.style.background=pale;
+    }
+    tile.style.padding='0';
+    grid.append(tile);
+    return tile;
+  });
+  board.append(grid);
+  const status = toolbar(board,[
+    ['Undo',()=>{ if (path.length>1) path.pop(); draw(); }],
+    ['Reset',()=>{ path.length=1; draw(); }],
+  ]);
+  function draw() {
+    tiles.forEach((tile,i)=>{
+      if (i===12) return;
+      const index = path.indexOf(i);
+      const name = i===0?'Start':i===24?'Finish':'Row '+(Math.floor(i/5)+1)+', column '+(i%5+1);
+      tile.textContent = i===0?'S':i===24?'F':index>0?String(index+1):'';
+      tile.setAttribute('aria-pressed',String(index>=0));
+      tile.setAttribute('aria-label',name+(index>=0?', visit '+(index+1):''));
+      tile.style.outlineOffset='-4px';
+      tile.style.boxShadow = i===path.at(-1)?'inset 0 0 0 3px white, 0 0 0 2px var(--accent)':'';
+    });
+    status.textContent = (path.at(-1)===24?'Finished · ':'') + countLabel(path.length,'tile');
+  }
+  draw();
+  return description('Plaza','Start at S and trace a path to F. The fountain is marked ×. Choose the last tile again to undo.');
+}
+
+const workspaces = {
+  digits: (board, tiles) => swapping(board,tiles,2,'Digit tiles','Choose two tiles to swap. The gap separates the two numbers. Neither can start with zero.'),
+  dinner: dinnerSeats,
+  pearls: pearlCups,
+  clock: stationClock,
+  roofs: rooftops,
+  panels: flipPanels,
+  words: wordRows,
+  plaza,
+};
+
 const builders={
   '2026-06-14':pads,'2026-06-22':bulbs,'2026-06-23':hats,'2026-09-28':routes,
   '2026-11-22':switchboard,'2026-11-23':ladder,
@@ -439,14 +740,15 @@ const builders={
   '2026-12-02':palindrome,'2026-12-11':pegs,'2026-12-14':pole,'2026-12-18':silhouettes,'2026-12-29':square
 };
 export function renderPuzzleBoard(container,puzzle) {
-  const build=builders[puzzle.date];
+  const spec = puzzle.board;
+  const build = spec && Object.hasOwn(workspaces,spec.kind) ? workspaces[spec.kind] : builders[puzzle.date];
   if(!build)return null;
   if(!document.getElementById('puddle-board-styles')){
     const styles=element('style','',style);
     styles.id='puddle-board-styles';document.head.append(styles);
   }
   const board=element('div','pb-board');
-  const metadata=build(board);
+  const metadata=build(board,spec?.items);
   container.replaceChildren(board);
   return metadata;
 }

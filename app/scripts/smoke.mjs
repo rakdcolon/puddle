@@ -20,10 +20,16 @@ for(const path of ['/','/api/health','/api/puzzle/today']) {
 const get = path => fetch(new URL(path, base), { redirect: 'error', signal: AbortSignal.timeout(15000) });
 const calendarResponse = await get('/api/editions');
 if (!calendarResponse.ok) throw new Error(`Edition calendar: HTTP ${calendarResponse.status}`);
-const { today, editions } = await calendarResponse.json();
+const { today, editions, firstMissingDate } = await calendarResponse.json();
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || !editions?.length || editions.some(issue => issue.date > today)) {
   throw new Error('Invalid or premature edition in calendar');
 }
+const day = date => Date.parse(date + 'T00:00:00Z');
+if (!/^\d{4}-\d{2}-\d{2}$/.test(firstMissingDate) || !(day(firstMissingDate) > day(today)) ||
+    new Date(day(firstMissingDate)).toISOString().slice(0, 10) !== firstMissingDate || editions[0].date !== today) {
+  throw new Error('Missing daily edition or invalid coverage report');
+}
+console.log('PASS daily coverage. First uncovered date is ' + firstMissingDate);
 const current = await get('/api/editions/' + editions[0].date);
 if (!current.ok) throw new Error(`Current edition: HTTP ${current.status}`);
 const puzzle = await current.json();
