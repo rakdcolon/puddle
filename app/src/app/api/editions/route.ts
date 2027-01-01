@@ -1,7 +1,8 @@
-import { getCalendar } from '@/lib/daily/catalog'
+import { coverage, getCalendar } from '@/lib/daily/catalog'
 
 export const dynamic = 'force-dynamic'
 
 export function GET() {
-  return Response.json(getCalendar(), { headers: { 'Cache-Control': 'no-store' } })
+  const calendar = getCalendar()
+  return Response.json({ ...calendar, firstMissingDate: coverage(calendar.today) }, { headers: { 'Cache-Control': 'no-store' } })
 }

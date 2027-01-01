@@ -1,24 +1,59 @@
 @import "tailwindcss";
 
-html.dark .puddle-mark {
-  filter: brightness(0) saturate(100%) invert(76%) sepia(31%) saturate(1507%) hue-rotate(204deg);
+@font-face {
+  font-family: Outfit;
+  src: url('/daily/outfit-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/daily/dm-sans-latin.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/daily/inter-tight-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.puddle-question {
+  width: 100%;
+  aspect-ratio: 3.1;
+  border-radius: 1rem;
+  background: #0712ba url('/daily/how-to.svg') center / cover no-repeat;
+}
+
+.puddle-mark {
+  background-color: var(--color-accent);
+  mask: url('/daily/mark.svg') center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .puddle-mark {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
 }
 
 @theme {
   /* Colors */
-  --color-bg: #f5ecdb;
-  --color-paper: #fcf7ea;
-  --color-paper-deep: #efe5cf;
-  --color-ink: #3a2f22;
-  --color-ink-soft: #6e5d48;
-  --color-ink-muted: #786750;
-  --color-hair: #ebe0c9;
-  --color-hair-strong: #d9caa6;
-  --color-accent: #a34d34;
-  --color-success: #6b8a52;
-
-  /* Font family */
-  --font-serif: "Crimson Pro", "Iowan Old Style", Georgia, serif;
+  --color-bg: #ffffff;
+  --color-paper: #ffffff;
+  --color-paper-deep: #eef3fc;
+  --color-ink: #121215;
+  --color-ink-soft: #41444e;
+  --color-ink-muted: #595e70;
+  --color-hair: #d7dce7;
+  --color-hair-strong: #858b9d;
+  --color-accent: #0712ba;
+  --color-active: #dff8ff;
+  --color-success: #226347;
+  --color-danger: #a32b24;
 
   /* Border radius */
   --radius-tile: 3px;
@@ -31,10 +66,10 @@ html.dark .puddle-mark {
   --radius-card-lg: 18px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(58, 47, 34, 0.04), 0 6px 24px rgba(58, 47, 34, 0.05);
-  --shadow-card: 0 1px 2px rgba(58, 47, 34, 0.05), 0 10px 36px rgba(58, 47, 34, 0.08);
-  --shadow-btn: 0 2px 6px rgba(58, 47, 34, 0.18);
-  --shadow-btn-hover: 0 4px 14px rgba(58, 47, 34, 0.22);
+  --shadow-sm: 0 1px 2px rgba(10, 21, 68, 0.04), 0 6px 24px rgba(10, 21, 68, 0.05);
+  --shadow-card: 0 1px 2px rgba(10, 21, 68, 0.05), 0 10px 36px rgba(10, 21, 68, 0.08);
+  --shadow-btn: 0 2px 6px rgba(10, 21, 68, 0.18);
+  --shadow-btn-hover: 0 4px 14px rgba(10, 21, 68, 0.22);
 
   /* Easing */
   --ease-puddle: cubic-bezier(0.22, 0.99, 0.32, 1);
@@ -44,44 +79,49 @@ html.dark .puddle-mark {
 html,
 body {
   font-family: var(--font-app);
-  font-feature-settings: var(--font-features);
   background-color: var(--color-bg);
   color: var(--color-ink);
 }
 
 :root {
   color-scheme: light;
-  --color-scrim: rgba(58, 47, 34, 0.4); /* modal backdrop */
+  --color-scrim: rgba(10, 21, 68, 0.4); /* modal backdrop */
 
-  /* App font, indirected through a variable so the "Cleaner text" accessibility
-     setting (html.font-readable) can swap the editorial serif for a legible sans. */
-  --font-app: var(--font-crimson, "Crimson Pro"), "Iowan Old Style", Georgia, serif;
-  --font-readable: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-features: "ss01", "cv02"; /* Crimson Pro stylistic sets; off under readable */
+  --font-app: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Inter Tight', var(--font-app);
 }
 
-/* ─── Dark mode ───────────────────────────────────────────────────────────────
-   Puddle by lamplight: the same warm, editorial palette inverted into deep
-   espresso paper with cream ink. The whole app reads its colors from these
-   variables (Tailwind utilities + inline `var(--color-*)`), so overriding them
-   under `html.dark` themes everything at once. The theme class is set before
-   paint by the inline script in the root layout. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+h1.font-medium { font-weight: 770; }
+h2.font-medium, h3.font-medium { font-weight: 700; }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The root layout sets the theme class before the first paint. */
 html.dark {
   color-scheme: dark;
   --color-scrim: rgba(0, 0, 0, 0.6);
 
-  --color-bg: #17120d;          /* espresso base */
-  --color-paper: #211b14;       /* raised surfaces: cards, inputs */
-  --color-paper-deep: #2c2620;  /* wells: watermarks, tracks, segmented bg */
-  --color-ink: #ece3d2;         /* warm cream — primary text */
-  --color-ink-soft: #cabb9f;    /* softened ink */
-  --color-ink-muted: #998a72;   /* muted captions / secondary */
-  --color-hair: #2b251e;        /* faint hairline rules */
-  --color-hair-strong: #3c3429; /* stronger borders */
-  --color-accent: #cf7152;      /* terracotta, warmed for glow on dark */
-  --color-success: #8aa86a;     /* sage, lifted for contrast */
+  --color-bg: #11131d;
+  --color-paper: #1a1d2c;
+  --color-paper-deep: #242a3d;
+  --color-ink: #f6f7ff;
+  --color-ink-soft: #d6daea;
+  --color-ink-muted: #b6bdd4;
+  --color-hair: #3a4258;
+  --color-hair-strong: #7c86a2;
+  --color-accent: #cff8ff;
+  --color-active: #223563;
+  --color-success: #98e4be;
+  --color-danger: #ffa99f;
 
-  /* Brown shadows vanish on dark; lean on darker, softer ambient shadow. */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 24px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 36px rgba(0, 0, 0, 0.5);
   --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.5);
@@ -94,29 +134,27 @@ html.dark {
    at once. Layered after dark mode: the compound `html.dark.contrast-high` selector
    has higher specificity, so it wins for the dark+contrast combination. */
 html.contrast-high {
-  --color-ink: #241c12;
-  --color-ink-soft: #463a28;
-  --color-ink-muted: #5f5036;
-  --color-hair: #cdbf9f;
-  --color-hair-strong: #a48f63;
-  --color-accent: #9a3f24;
+  --color-ink: #000;
+  --color-ink-soft: #22232a;
+  --color-ink-muted: #343747;
+  --color-hair: #72778a;
+  --color-hair-strong: #41445b;
+  --color-accent: #000982;
 }
 
 html.dark.contrast-high {
-  --color-ink: #fbf7ee;
-  --color-ink-soft: #e3d7bf;
-  --color-ink-muted: #c2b394;
-  --color-hair: #4a4236;
-  --color-hair-strong: #6a5e49;
-  --color-accent: #e8895f;
+  --color-ink: #fff;
+  --color-ink-soft: #f2f4ff;
+  --color-ink-muted: #e1e6ff;
+  --color-hair: #8088a3;
+  --color-hair-strong: #adb6d2;
+  --color-accent: #eaffff;
 }
 
-/* ─── Accessibility: Cleaner text ─────────────────────────────────────────────
-   Swap the editorial serif for a legible system sans and drop the Crimson-specific
-   stylistic sets. Both base styles and the inline <body> font read --font-app. */
+/* The Cleaner text preference uses the device font for all reading. */
 html.font-readable {
-  --font-app: var(--font-readable);
-  --font-features: normal;
+  --font-app: system-ui, sans-serif;
+  --font-display: var(--font-app);
 }
 
 /* ─── Accessibility: Reduce motion ────────────────────────────────────────────

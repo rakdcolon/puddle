@@ -44,7 +44,7 @@ test('only an accepted answer or a reveal returns the worked solution', async ()
   expect(await (await submit('2026-11-28', { guess: '500%' })).json()).toMatchObject({ correct: true })
   expect(await (await submit('2026-11-28', { guess: '05' })).json()).toEqual({ correct: false })
   expect(await (await submit('2026-05-31', { guess: '196/2' })).json()).toEqual({ correct: false })
-  expect(latestEdition()?.date).toBe('2026-12-31')
+  expect(latestEdition()?.date).toBe('2027-01-01')
 })
 
 test('request shape and size are bounded', async () => {

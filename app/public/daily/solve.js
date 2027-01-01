@@ -90,6 +90,13 @@ function showSolution(panel, puzzle, record, moveFocus) {
   heading.tabIndex = -1;
   const answer = element('p', 'solution-answer');
   answer.append(element('strong', '', puzzle.answerDisplay || puzzle.answer));
+  if (solved) {
+    const badge = element('img', 'solved-art');
+    badge.src = '/daily/solved.svg';
+    badge.alt = '';
+    badge.width = badge.height = 88;
+    result.append(badge);
+  }
   result.append(heading, answer);
   for (const paragraph of puzzle.solution || []) {
     result.append(element('p', 'solution-step', paragraph));
