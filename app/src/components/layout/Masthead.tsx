@@ -21,10 +21,11 @@ function NavLink({
   return (
     <Link
       href={href}
-      className={`text-[15px] transition-colors duration-[180ms] ${
+      aria-current={active ? 'page' : undefined}
+      className={`inline-flex items-center min-h-10 text-[15px] transition-colors duration-[180ms] ${
         active
-          ? 'text-accent italic underline decoration-accent underline-offset-[3px]'
-          : 'text-ink-muted hover:text-ink'
+          ? 'text-accent bg-active font-semibold rounded-xl px-3'
+          : 'text-ink hover:text-accent'
       }`}
     >
       {children}
@@ -46,31 +47,18 @@ export default async function Masthead({ currentPage, issueNo, vol }: MastheadPr
 
   return (
     <header>
-      <div
-        className="max-w-[1440px] mx-auto px-4 py-3 sm:px-14 sm:py-4"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr auto 1fr',
-          alignItems: 'center',
-          gap: '12px',
-        }}
-      >
-        {/* Left: dateline */}
-        <div>
-          <span className="text-[13px] italic text-ink-muted tracking-[0.1px]">
-            Vol. {toRoman(displayVol)}{' '}
-            <span className="text-accent">·</span>{' '}
-            No. {displayIssue}
-          </span>
-        </div>
-
-        {/* Center: logo */}
-        <Link href="/" aria-label="puddle — back to today's puzzle">
+      <div className="max-w-[1440px] mx-auto px-4 py-3 sm:px-14 sm:py-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+        <Link href="/" aria-label="Puddle home">
           <LogoMark />
         </Link>
 
-        {/* Right: nav */}
-        <nav className="flex items-center justify-end gap-4 sm:gap-6 flex-wrap">
+        <span className="text-sm text-ink-muted tabular-nums">
+          Vol. {String(displayVol).padStart(2, '0')}{' '}
+          <span className="text-accent">·</span>{' '}
+          No. {displayIssue}
+        </span>
+
+        <nav aria-label="Account navigation" className="flex w-full sm:w-auto flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-6">
           <NavLink href="/about" active={currentPage === 'about'}>
             About
           </NavLink>
@@ -91,7 +79,7 @@ export default async function Masthead({ currentPage, issueNo, vol }: MastheadPr
                 <form action="/api/auth/signout" method="POST">
                   <button
                     type="submit"
-                    className="text-[15px] text-ink-muted hover:text-ink transition-colors duration-[180ms]"
+                    className="min-h-10 text-[15px] text-ink hover:text-accent transition-colors duration-[180ms]"
                   >
                     Sign out
                   </button>
@@ -112,14 +100,4 @@ export default async function Masthead({ currentPage, issueNo, vol }: MastheadPr
       <div className="border-b border-hair" />
     </header>
   )
-}
-
-function toRoman(n: number): string {
-  const vals = [1000,900,500,400,100,90,50,40,10,9,5,4,1]
-  const syms = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I']
-  let result = ''
-  for (let i = 0; i < vals.length; i++) {
-    while (n >= vals[i]) { result += syms[i]; n -= vals[i] }
-  }
-  return result
 }

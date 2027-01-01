@@ -26,8 +26,8 @@ export function resolveIsDark(pref: ThemePref): boolean {
 }
 
 // Browser-chrome colors, kept in sync with the --color-bg of each theme.
-export const THEME_COLOR_LIGHT = '#f5ecdb'
-export const THEME_COLOR_DARK = '#17120d'
+export const THEME_COLOR_LIGHT = '#ffffff'
+export const THEME_COLOR_DARK = '#11131d'
 
 export function applyTheme(pref: ThemePref): void {
   if (typeof document === 'undefined') return

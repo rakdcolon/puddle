@@ -1,0 +1,261 @@
+[
+  {
+    "date": "2026-12-02",
+    "title": "Outside in",
+    "genre": "Wordplay",
+    "difficulty": 1,
+    "prompt": [
+      "My five letters read the same forwards and backwards. Remove my two outside letters and I name the day before a holiday. Remove the next pair and I am five in Roman numerals.",
+      "Whole again, I can tell you whether a shelf tilts. What word am I?"
+    ],
+    "answer": "level",
+    "aliases": [
+      "a level",
+      "spirit level"
+    ],
+    "hints": [
+      "Start at the center and work outward.",
+      "The three-letter word can follow Christmas."
+    ],
+    "solution": [
+      "The center is V, the Roman numeral for five. Add an E on each side to get EVE, the day before a holiday. Add an L on each side to get LEVEL, the tool for checking a shelf."
+    ],
+    "inputLabel": "Five-letter word",
+    "source": null
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Six stamp totals",
+    "genre": "Deduction",
+    "difficulty": 4,
+    "prompt": [
+      "Four stamps have different positive whole-number prices. You write down the price of every possible pair and get 9, 13, 14, 16, 17 and 21 cents.",
+      "The most expensive stamp costs a multiple of four cents. How many cents does the cheapest stamp cost?"
+    ],
+    "answer": "4",
+    "aliases": [
+      "4 cents",
+      "four",
+      "four cents",
+      "4¢"
+    ],
+    "hints": [
+      "Put the prices in order. The two smallest pair totals both involve the cheapest stamp.",
+      "If the cheapest costs x, the other prices are 9 − x, 13 − x and 8 + x. Which two totals have you still to use?"
+    ],
+    "solution": [
+      "Call the cheapest price x. The next two must be 9 − x and 13 − x, since pairing the cheapest with each of those gives the two lowest totals. The top two add to 21, so the largest is 8 + x.",
+      "The second and fourth stamps add to 17. That leaves 14 and 16 for the other two pairs. The cheapest plus the largest is 8 + 2x, so x is either 3 or 4. Those choices make the largest 11 or 12. Only 12 is a multiple of four. The four prices are 4, 5, 9 and 12 cents."
+    ],
+    "inputLabel": "Cents",
+    "source": null
+  },
+  {
+    "date": "2026-12-04",
+    "title": "One punch",
+    "genre": "Logic",
+    "difficulty": 2,
+    "prompt": [
+      "Sixteen tickets form a strip numbered 1 through 16 from left to right. Fold the left half over the right half so the ends meet. Now fold the right half of that stack over its left half, again lining up the ends.",
+      "The stack is four tickets wide. Punch through the second position from the left, then unfold the strip. What is the largest ticket number with a hole?"
+    ],
+    "answer": "15",
+    "aliases": [
+      "fifteen",
+      "ticket 15"
+    ],
+    "hints": [
+      "After the first fold, the visible stack covers the original positions 9 through 16.",
+      "After the second fold, original position 16 lies over 9. Where does 15 lie?"
+    ],
+    "solution": [
+      "After the first fold, ticket 1 sits on 16, 2 on 15, and so on. The second fold puts the 1-and-16 column onto position 9, then the 2-and-15 column onto position 10.",
+      "Position 10 is second from the left and already contains tickets 7 and 10. The punch goes through 2, 7, 10 and 15. The largest is 15."
+    ],
+    "inputLabel": "Ticket number",
+    "source": null
+  },
+  {
+    "date": "2026-12-05",
+    "title": "An eleven with no repeats",
+    "genre": "Numbers",
+    "difficulty": 4,
+    "prompt": [
+      "A ticket machine prints seven-digit numbers using seven different digits. A number cannot start with zero.",
+      "What is the smallest number the machine can print that is divisible by 11?"
+    ],
+    "answer": "1023495",
+    "aliases": [
+      "1,023,495",
+      "1 023 495"
+    ],
+    "hints": [
+      "The smallest possible five-digit beginning is 10234. See if you can complete it before trying a larger beginning.",
+      "For a multiple of 11, the sum of digits in odd positions minus the sum in even positions must be a multiple of 11."
+    ],
+    "solution": [
+      "Try 10234ab. The alternating sum of its digits is 1 − 0 + 2 − 3 + 4 − a + b, or 4 − a + b. Both a and b must come from 5 through 9.",
+      "That alternating sum lies between 0 and 8, so the only multiple of 11 it can equal is zero. This requires a − b = 4, forcing a = 9 and b = 5. Since 10234 is already the lowest possible start, 1023495 is the smallest valid ticket."
+    ],
+    "inputLabel": "Seven-digit number",
+    "source": {
+      "label": "Adapted from H. E. Dudeney, Amusements in Mathematics, problem 93 (1917)",
+      "url": "https://www.gutenberg.org/ebooks/16713"
+    }
+  },
+  {
+    "date": "2026-12-06",
+    "title": "The results slip",
+    "genre": "Deduction",
+    "difficulty": 2,
+    "prompt": [
+      "Ada, Bea, Kit and Noor each play one match against every other player. There are no draws. Bea beats Ada and Noor, but loses to Kit.",
+      "Noor finishes with two wins and Ada finishes with one. Who loses to Ada?"
+    ],
+    "answer": "Kit",
+    "aliases": [
+      "kit does"
+    ],
+    "hints": [
+      "Noor played three times. You already know who beat her.",
+      "Once you know Noor’s results, list Ada’s three opponents."
+    ],
+    "solution": [
+      "Noor lost to Bea. To finish with two wins, Noor must have beaten both Kit and Ada. Ada therefore lost to Noor and Bea. Her only win came against Kit."
+    ],
+    "inputLabel": "Player name",
+    "source": null
+  },
+  {
+    "date": "2026-12-07",
+    "title": "The return walk",
+    "genre": "Numbers",
+    "difficulty": 3,
+    "prompt": [
+      "You follow a trail for a while on level ground and then uphill. At the summit you turn around and take the same route home. You walk at 4 km/h on level ground, 3 km/h uphill and 6 km/h downhill. You spend 4 hours and 30 minutes walking, with no stops.",
+      "How many kilometres did you cover in total, counting both directions?"
+    ],
+    "answer": "18",
+    "aliases": [
+      "18 km",
+      "18km",
+      "eighteen",
+      "18 kilometers",
+      "18 kilometres"
+    ],
+    "hints": [
+      "Pick a single kilometre of the trail. How long do you spend on that same kilometre across both legs?",
+      "The two passes over a level kilometre take 15 + 15 minutes. Compare that with one uphill and one downhill pass."
+    ],
+    "solution": [
+      "For each level kilometre, the outward and return passes take 30 minutes together. For each uphill kilometre on the way out, the climb takes 20 minutes and the descent takes 10. Each kilometre of the outward route accounts for the same half hour overall.",
+      "In 4½ hours you cover nine kilometres of trail twice, for a total of 18 km."
+    ],
+    "inputLabel": "Kilometres",
+    "source": {
+      "label": "Adapted from Lewis Carroll, A Tangled Tale, Knot I (1885)",
+      "url": "https://www.gutenberg.org/ebooks/29042"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Lost initials",
+    "genre": "Wordplay",
+    "difficulty": 2,
+    "prompt": [
+      "Add one letter to the front of each word to fit its new clue. HARM becomes a word for delighting someone. LONE becomes a word meaning without company. RACK becomes a footprint left by an animal.",
+      "Read the three added letters in order. What animal do they spell?"
+    ],
+    "answer": "cat",
+    "aliases": [
+      "a cat"
+    ],
+    "hints": [
+      "Keep all four original letters in their original order. Each new word is five letters long.",
+      "For RACK, picture the mark a paw leaves in fresh snow."
+    ],
+    "solution": [
+      "The words are CHARM, ALONE and TRACK. Their new initials, C, A and T, spell CAT."
+    ],
+    "inputLabel": "Animal",
+    "source": null
+  },
+  {
+    "date": "2026-12-09",
+    "title": "The skipped digits",
+    "genre": "Sequences",
+    "difficulty": 3,
+    "prompt": [
+      "List the positive integers in order, leaving out every number that contains a 0 or a 1. Your list begins 2, 3, 4, 5, 6, 7, 8, 9, 22, 23.",
+      "What is the 100th number on the list?"
+    ],
+    "answer": "255",
+    "aliases": [
+      "two hundred fifty-five",
+      "two hundred and fifty-five"
+    ],
+    "hints": [
+      "Each position has eight possible digits. Count the one-digit and two-digit entries first.",
+      "The 73rd entry is 222. Among numbers beginning with 2, each tens digit accounts for a block of eight."
+    ],
+    "solution": [
+      "There are eight one-digit entries and 8 × 8 = 64 two-digit entries. The 100th entry is therefore the 28th three-digit one.",
+      "The first 24 three-digit entries start with 22, 23 or 24, eight entries for each prefix. The next four are 252, 253, 254 and 255."
+    ],
+    "inputLabel": "Number",
+    "source": null
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Back to square one",
+    "genre": "Logic",
+    "difficulty": 3,
+    "prompt": [
+      "A die rests on a square grid. Its top face shows 1, its north face shows 2 and its east face shows 3. Opposite faces add to 7.",
+      "Roll it two squares east, one north, two west and one south. Each move tips it over an edge into the next square. What number is on top when it returns to its starting square?"
+    ],
+    "answer": "6",
+    "aliases": [
+      "six"
+    ],
+    "hints": [
+      "Two rolls in the same direction turn the die halfway around. Its top and bottom swap.",
+      "Track the north and south faces too. A roll east or west leaves both of them in place."
+    ],
+    "solution": [
+      "The two east rolls bring 6 to the top. The north and south faces still show 2 and 5. Rolling north brings 5 up and carries the 6 onto the north face.",
+      "The two west rolls leave that north face alone. On the final south roll, the north face rises to the top, showing 6."
+    ],
+    "inputLabel": "Top face",
+    "source": null
+  },
+  {
+    "date": "2026-12-11",
+    "title": "The middle peg",
+    "genre": "Logic",
+    "difficulty": 4,
+    "prompt": [
+      "Three disks sit on the leftmost of three pegs in a row, largest at the bottom. Move one top disk at a time. A larger disk may never rest on a smaller one. Each move must go to a neighbouring peg, so a disk cannot jump straight between the two ends.",
+      "What is the fewest moves needed to rebuild the full stack on the rightmost peg?"
+    ],
+    "answer": "26",
+    "aliases": [
+      "26 moves",
+      "twenty-six",
+      "twenty six"
+    ],
+    "hints": [
+      "Before the largest disk can move from left to middle, all the smaller disks must be on the right.",
+      "Before the largest disk can next move from middle to right, all the smaller disks must be back on the left. After that, they need one last trip."
+    ],
+    "solution": [
+      "One disk takes two moves to cross from left to right. With two disks, the smaller one must cross three times: once to clear the left and middle pegs, once to clear the right and middle pegs, then once to land on the larger disk. Add the larger disk’s two moves, and the total is 3 × 2 + 2 = 8.",
+      "With three disks, the same argument forces three full crossings by the two-disk stack, plus two moves by the largest disk. Following those steps achieves 3 × 8 + 2 = 26 moves."
+    ],
+    "inputLabel": "Moves",
+    "source": {
+      "label": "Adjacent-peg variation on Édouard Lucas’s Tower of Hanoi (1883)",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Hanoi/"
+    }
+  }
+]

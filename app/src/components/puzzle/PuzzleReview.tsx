@@ -21,7 +21,7 @@ export default function PuzzleReview({ puzzle }: { puzzle: PublicPuzzle }) {
       : []
 
   return (
-    <div style={{ fontFeatureSettings: '"ss01","cv02"' }}>
+    <div>
       {/* Kicker: genre + difficulty */}
       <div className="flex items-center gap-3 mb-2">
         <span className="italic text-accent tracking-[0.1px]" style={{ fontSize: 14 }}>
@@ -64,7 +64,6 @@ export default function PuzzleReview({ puzzle }: { puzzle: PublicPuzzle }) {
               style={
                 isDataLine
                   ? {
-                      fontFamily: '"Crimson Pro", Georgia, serif',
                       fontVariantNumeric: 'tabular-nums',
                       background: 'var(--color-paper)',
                       border: '1px solid var(--color-hair)',
